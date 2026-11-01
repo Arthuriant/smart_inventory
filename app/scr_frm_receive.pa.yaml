@@ -349,7 +349,7 @@ Screens:
                                         Properties:
                                           AlignInContainer: =AlignInContainer.Center
                                           Color: =RGBA(100, 112, 130, 1)
-                                          FillPortions: =3
+                                          FillPortions: =5
                                           Font: =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
                                           Height: =18
@@ -396,7 +396,7 @@ Screens:
                                           PaddingTop: =0
                                           Size: =11
                                           Text: ="IN THIS AREA"
-                                          Width: =170
+                                          Width: =120
                                           Wrap: =false
                                     - txtRcvFHQty:
                                         Control: ModernText
@@ -414,7 +414,7 @@ Screens:
                                           PaddingTop: =0
                                           Size: =11
                                           Text: ="QTY"
-                                          Width: =96
+                                          Width: =80
                                           Wrap: =false
                                     - txtRcvFHRack:
                                         Control: ModernText
@@ -432,7 +432,7 @@ Screens:
                                           PaddingTop: =0
                                           Size: =11
                                           Text: ="RACK (OPTIONAL)"
-                                          Width: =180
+                                          Width: =130
                                           Wrap: =false
                                     - txtRcvFHAdd:
                                         Control: ModernText
@@ -467,12 +467,18 @@ Screens:
                                               Sort(
                                                   Filter(
                                                       dis_item_v2S,
-                                                      IsBlank(ddRcvFCat.Selected) Or dis_category_item.dis_category_item = ddRcvFCat.Selected.dis_category_item,
-                                                      IsBlank(inpRcvFSearch.Text) Or StartsWith(name, inpRcvFSearch.Text) Or StartsWith(part_number, inpRcvFSearch.Text) Or StartsWith(client_number, inpRcvFSearch.Text)
+                                                      IsBlank(ddRcvFCat.Selected) Or dis_category_item.dis_category_item = ddRcvFCat.Selected.dis_category_item
                                                   ),
                                                   name
                                               ) As it,
-                                              chkRcvFShowNA.Checked Or IsBlank(LookUp(off, Value = it.dis_item_v2))
+                                              chkRcvFShowNA.Checked Or IsBlank(LookUp(off, Value = it.dis_item_v2)),
+                                              // search anywhere in name / BPN / SPN; every word typed must appear (any order)
+                                              IsEmpty(
+                                                  Filter(
+                                                      Split(Trim(inpRcvFSearch.Text), " "),
+                                                      !IsBlank(Value) And !(Value in it.name & " " & it.part_number & " " & it.client_number)
+                                                  )
+                                              )
                                           )
                                       )
                                     LayoutMinHeight: =0
@@ -506,10 +512,10 @@ Screens:
                                               Properties:
                                                 AlignInContainer: =AlignInContainer.Center
                                                 Color: =RGBA(31, 41, 55, 1)
-                                                FillPortions: =3
+                                                FillPortions: =5
                                                 Font: =Font.'Segoe UI'
                                                 FontWeight: =FontWeight.Semibold
-                                                Height: =20
+                                                Height: =40
                                                 LayoutMinHeight: =0
                                                 LayoutMinWidth: =0
                                                 PaddingBottom: =0
@@ -518,7 +524,7 @@ Screens:
                                                 PaddingTop: =0
                                                 Size: =13
                                                 Text: =ThisItem.name
-                                                Wrap: =false
+                                                Wrap: =true
                                           - txtRcvFBpn:
                                               Control: ModernText
                                               Properties:
@@ -542,7 +548,7 @@ Screens:
                                                 AlignInContainer: =AlignInContainer.Center
                                                 Color: =RGBA(100, 112, 130, 1)
                                                 Font: =Font.'Segoe UI'
-                                                Height: =20
+                                                Height: =40
                                                 LayoutMinHeight: =0
                                                 LayoutMinWidth: =0
                                                 PaddingBottom: =0
@@ -559,8 +565,8 @@ Screens:
                                                           Text(Coalesce(st.qty, 0)) & " " & Text(ThisItem.uom) & If(IsBlank(st.rack), "", " · Rack " & st.rack.Name) & If(st.inactive, " · non-active here", "")
                                                       )
                                                   )
-                                                Width: =170
-                                                Wrap: =false
+                                                Width: =120
+                                                Wrap: =true
                                           - numRcvFQty:
                                               Control: ModernNumberInput
                                               Properties:
@@ -578,7 +584,7 @@ Screens:
                                                 RadiusTopRight: =8
                                                 Size: =13
                                                 ValidationState: =If(Self.Value < 0, ValidationState.Error, ValidationState.None)
-                                                Width: =96
+                                                Width: =80
                                           - ddRcvFRack:
                                               Control: ModernDropdown
                                               Properties:
@@ -599,7 +605,7 @@ Screens:
                                                 RadiusTopLeft: =8
                                                 RadiusTopRight: =8
                                                 Size: =13
-                                                Width: =180
+                                                Width: =130
                                           - btnRcvFAdd:
                                               Control: ModernButton
                                               Properties:
