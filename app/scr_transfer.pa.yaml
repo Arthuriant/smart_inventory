@@ -98,7 +98,7 @@ Screens:
                               RadiusBottomRight: =10
                               RadiusTopLeft: =10
                               RadiusTopRight: =10
-                              Visible: =gblReceipt.Screen = "Transaction"
+                              Visible: =gblReceipt.Screen = "Transfer"
                             Children:
                               - icoTfrRcIco:
                                   Control: ModernIcon
@@ -272,7 +272,7 @@ Screens:
                                               Set(
                                                   gblReceipt,
                                                   {
-                                                      Screen: "Transaction",
+                                                      Screen: "Transfer",
                                                       Action: "Deleted",
                                                       Title: target.transaction_number,
                                                       Detail: "Type " & Text(target.type) & " | " & Text(lineCount) & " detail lines also deleted | stock not restored"
@@ -546,7 +546,9 @@ Screens:
                                                 Search(
                                                     Filter(
                                                         dis_trx_headers,
-                                                        type = 'type (dis_trx_headers)'.Transfer
+                                                        type = 'type (dis_trx_headers)'.Transfer,
+                                                        // RBAC: only transactions from/to areas in the user's sub business line
+                                                        area_form.dis_area in nfMyAreaIds Or area_to.dis_area in nfMyAreaIds
                                                     ),
                                                     inpTfrSearch.Text,
                                                     transaction_number
@@ -565,7 +567,9 @@ Screens:
                                                 Search(
                                                     Filter(
                                                         dis_trx_headers,
-                                                        type = 'type (dis_trx_headers)'.Transfer
+                                                        type = 'type (dis_trx_headers)'.Transfer,
+                                                        // RBAC: only transactions from/to areas in the user's sub business line
+                                                        area_form.dis_area in nfMyAreaIds Or area_to.dis_area in nfMyAreaIds
                                                     ),
                                                     inpTfrSearch.Text,
                                                     transaction_number
@@ -755,7 +759,9 @@ Screens:
                                                 Search(
                                                     Filter(
                                                         dis_trx_headers,
-                                                        type = 'type (dis_trx_headers)'.Transfer
+                                                        type = 'type (dis_trx_headers)'.Transfer,
+                                                        // RBAC: only transactions from/to areas in the user's sub business line
+                                                        area_form.dis_area in nfMyAreaIds Or area_to.dis_area in nfMyAreaIds
                                                     ),
                                                     inpTfrSearch.Text,
                                                     transaction_number

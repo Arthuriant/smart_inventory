@@ -1218,7 +1218,7 @@ Screens:
                                                 Set(
                                                     gblReceipt,
                                                     {
-                                                        Screen: "Transaction",
+                                                        Screen: "Receive",
                                                         Action: "Received",
                                                         Title: trxNo,
                                                         Detail: "Type Receive | To " & ar.Name & " | " & Text(CountRows(colRcvCart)) & " item(s), qty " & Text(Sum(colRcvCart, Qty))

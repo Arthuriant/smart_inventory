@@ -712,7 +712,7 @@ Screens:
                                                   Set(
                                                       gblReceipt,
                                                       {
-                                                          Screen: "Transaction",
+                                                          Screen: "Receive",
                                                           Action: "Updated",
                                                           Title: gblRcvEdit.transaction_number,
                                                           Detail: "Type Receive | To " & newRec.Name & " | " & Text(CountRows(colRcvEdit)) & " item(s), qty " & Text(Sum(colRcvEdit, Qty))

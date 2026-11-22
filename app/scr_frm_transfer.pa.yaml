@@ -1436,7 +1436,7 @@ Screens:
                                                 Set(
                                                     gblReceipt,
                                                     {
-                                                        Screen: "Transaction",
+                                                        Screen: "Transfer",
                                                         Action: If(isNew, "Transferred", "Updated"),
                                                         Title: trxNo,
                                                         Detail: "Type Transfer | " & frA.Name & " → " & toA.Name & " | " & Text(CountRows(colTfrCart)) & " item(s), qty " & Text(Sum(colTfrCart, Qty))
