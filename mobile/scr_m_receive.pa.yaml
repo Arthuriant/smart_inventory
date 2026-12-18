@@ -1,0 +1,766 @@
+Screens:
+  scr_m_receive:
+    Properties:
+      Fill: =RGBA(244, 246, 250, 1)
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |-
+        =UpdateContext({locRcvConfirm: false, locRcvBusy: false})
+    Children:
+      - conRcvRoot:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(244, 246, 250, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - cmpRcvHeader:
+                Control: CanvasComponent
+                ComponentName: cmpHeader
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  Height: =88
+                  LayoutMinHeight: =88
+                  LayoutMinWidth: =0
+                  Title: ="Receive"
+            - conRcvBody:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =10
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingBottom: =8
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =12
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - conRcvAreaRow:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =40
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - txtRcvAreaLbl:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              Color: =RGBA(100, 112, 130, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =40
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =4
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =12
+                              Text: ="Area *"
+                              Width: =52
+                              Wrap: =false
+                        - ddRcvArea:
+                            Control: ModernDropdown@1.0.4
+                            Properties:
+                              AccessibleLabel: ="Area that receives the goods (required)"
+                              Appearance: =Appearance.Outline
+                              BorderColor: =RGBA(226, 230, 239, 1)
+                              Default: =If(CountRows(nfMyAreas) = 1, First(nfMyAreas))
+                              DisplayMode: =If(IsEmpty(colRcvM), DisplayMode.Edit, DisplayMode.Disabled)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              Height: =40
+                              ItemDisplayText: =ThisItem.Name
+                              Items: =Sort(nfMyAreas, Name)
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              RadiusBottomLeft: =20
+                              RadiusBottomRight: =20
+                              RadiusTopLeft: =20
+                              RadiusTopRight: =20
+                              Size: =13
+                  - conRcvSearchRow:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =44
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =4
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Visible: =!IsBlank(ddRcvArea.Selected)
+                      Children:
+                        - inpRcvSearch:
+                            Control: ModernTextInput@1.1.4
+                            Properties:
+                              AccessibleLabel: ="Search catalog item"
+                              Appearance: =Appearance.Outline
+                              BorderColor: =RGBA(226, 230, 239, 1)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingLeft: =16
+                              Placeholder: ="Search name, BPN or SPN"
+                              RadiusBottomLeft: =22
+                              RadiusBottomRight: =22
+                              RadiusTopLeft: =22
+                              RadiusTopRight: =22
+                              Size: =14
+                              TriggerOutput: =TriggerOutput.Delayed
+                              Type: =TextInputType.Search
+                        - btnRcvReset:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Clear search"
+                              Appearance: =ButtonAppearance.Subtle
+                              Color: =RGBA(0, 18, 107, 1)
+                              Height: =44
+                              Icon: ="ArrowReset"
+                              Layout: =ButtonLayout.IconOnly
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              OnSelect: =Reset(inpRcvSearch)
+                              RadiusBottomLeft: =22
+                              RadiusBottomRight: =22
+                              RadiusTopLeft: =22
+                              RadiusTopRight: =22
+                              Size: =18
+                              Text: ="Clear search"
+                              Width: =44
+                  - galRcv:
+                      Control: Gallery@2.15.0
+                      Variant: Vertical
+                      Properties:
+                        AccessibleLabel: ="Catalog items"
+                        Fill: =RGBA(226, 230, 239, 1)
+                        Items: |-
+                          =With(
+                              {
+                                  // first word searched on the server so the whole catalog is reachable;
+                                  // & "" (not Coalesce): an empty search must be "" so it matches every item
+                                  w1: First(Filter(Split(Trim(inpRcvSearch.Text), " "), !IsBlank(Value))).Value & ""
+                              },
+                              Filter(
+                                  Sort(Filter(dis_item_v2S, w1 in name Or w1 in part_number Or w1 in client_number), name) As it,
+                                  // the other words: anywhere in name / BPN / SPN, any order
+                                  IsEmpty(Filter(Split(Trim(inpRcvSearch.Text), " "), !IsBlank(Value) And !(Value in it.name & " " & it.part_number & " " & it.client_number)))
+                              )
+                          )
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        Selectable: =false
+                        ShowScrollbar: =false
+                        TemplateFill: =If(Coalesce(LookUp(colRcvM, itemId = ThisItem.dis_item_v2).Qty, 0) > 0, RGBA(238, 243, 253, 1), RGBA(255, 255, 255, 1))
+                        TemplatePadding: =0
+                        TemplateSize: =72
+                        Visible: =!IsBlank(ddRcvArea.Selected) And !IsEmpty(galRcv.AllItems)
+                      Children:
+                        - txtRcvName:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =36
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =13
+                              Text: =ThisItem.name
+                              VerticalAlign: =VerticalAlign.Top
+                              Width: =Parent.TemplateWidth - 164
+                              X: =14
+                              Y: =10
+                        - txtRcvMeta:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              Color: =RGBA(100, 112, 130, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =18
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =11
+                              Text: ="BPN " & If(IsBlank(Trim(ThisItem.part_number)), "-", Trim(ThisItem.part_number)) & "  ·  SPN " & If(IsBlank(Trim(ThisItem.client_number)), "-", Trim(ThisItem.client_number))
+                              Width: =Parent.TemplateWidth - 164
+                              Wrap: =false
+                              X: =14
+                              Y: =46
+                        - btnRcvAdd:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Add " & ThisItem.name
+                              BasePaletteColor: =RGBA(0, 18, 107, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =36
+                              Icon: ="Add"
+                              OnSelect: |-
+                                =With(
+                                    {
+                                        iid: ThisItem.dis_item_v2,
+                                        aid: ddRcvArea.Selected.dis_area
+                                    },
+                                    // rack defaults to the rack this item already has in the area (optional)
+                                    With(
+                                        {ex: LookUp(dis_stocks, dis_item_v2.dis_item_v2 = iid And dis_area.dis_area = aid).rack},
+                                        Collect(
+                                            colRcvM,
+                                            {
+                                                itemId: iid,
+                                                Item: ThisItem,
+                                                Qty: 1,
+                                                RackId: If(IsBlank(ex), nfNoRack, ex.dis_rack),
+                                                RackName: If(IsBlank(ex), "(No rack)", ex.Name)
+                                            }
+                                        )
+                                    )
+                                )
+                              RadiusBottomLeft: =18
+                              RadiusBottomRight: =18
+                              RadiusTopLeft: =18
+                              RadiusTopRight: =18
+                              Size: =13
+                              Text: ="Add"
+                              Visible: =IsBlank(LookUp(colRcvM, itemId = ThisItem.dis_item_v2))
+                              Width: =88
+                              X: =Parent.TemplateWidth - Self.Width - 14
+                              Y: =(Parent.TemplateHeight - Self.Height) / 2
+                        - btnRcvMinus:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Decrease qty " & ThisItem.name
+                              Appearance: =ButtonAppearance.Subtle
+                              Color: =RGBA(0, 18, 107, 1)
+                              Height: =36
+                              Icon: ="Subtract"
+                              Layout: =ButtonLayout.IconOnly
+                              OnSelect: |-
+                                =With(
+                                    {cur: Coalesce(LookUp(colRcvM, itemId = ThisItem.dis_item_v2).Qty, 0)},
+                                    If(
+                                        cur <= 1,
+                                        RemoveIf(colRcvM, itemId = ThisItem.dis_item_v2),
+                                        UpdateIf(colRcvM, itemId = ThisItem.dis_item_v2, {Qty: cur - 1})
+                                    )
+                                )
+                              RadiusBottomLeft: =18
+                              RadiusBottomRight: =18
+                              RadiusTopLeft: =18
+                              RadiusTopRight: =18
+                              Size: =16
+                              Text: ="Decrease"
+                              Visible: =!IsBlank(LookUp(colRcvM, itemId = ThisItem.dis_item_v2))
+                              Width: =36
+                              X: =Parent.TemplateWidth - 146
+                              Y: =(Parent.TemplateHeight - Self.Height) / 2
+                        - numRcvQty:
+                            Control: ModernNumberInput@1.1.3
+                            Properties:
+                              AccessibleLabel: ="Receive qty " & ThisItem.name
+                              Align: =Align.Center
+                              Appearance: =Appearance.Outline
+                              Default: =Coalesce(LookUp(colRcvM, itemId = ThisItem.dis_item_v2).Qty, 0)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Bold
+                              Height: =36
+                              Min: =0
+                              OnChange: |-
+                                =If(
+                                    Self.Value > 0,
+                                    UpdateIf(colRcvM, itemId = ThisItem.dis_item_v2, {Qty: Self.Value}),
+                                    RemoveIf(colRcvM, itemId = ThisItem.dis_item_v2)
+                                )
+                              Precision: =DecimalPrecision.'0'
+                              RadiusBottomLeft: =18
+                              RadiusBottomRight: =18
+                              RadiusTopLeft: =18
+                              RadiusTopRight: =18
+                              Size: =14
+                              Visible: =!IsBlank(LookUp(colRcvM, itemId = ThisItem.dis_item_v2))
+                              Width: =60
+                              X: =Parent.TemplateWidth - 108
+                              Y: =(Parent.TemplateHeight - Self.Height) / 2
+                        - btnRcvPlus:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Increase qty " & ThisItem.name
+                              Appearance: =ButtonAppearance.Subtle
+                              Color: =RGBA(0, 18, 107, 1)
+                              Height: =36
+                              Icon: ="Add"
+                              Layout: =ButtonLayout.IconOnly
+                              OnSelect: |-
+                                =UpdateIf(colRcvM, itemId = ThisItem.dis_item_v2, {Qty: Qty + 1})
+                              RadiusBottomLeft: =18
+                              RadiusBottomRight: =18
+                              RadiusTopLeft: =18
+                              RadiusTopRight: =18
+                              Size: =16
+                              Text: ="Increase"
+                              Visible: =!IsBlank(LookUp(colRcvM, itemId = ThisItem.dis_item_v2))
+                              Width: =36
+                              X: =Parent.TemplateWidth - 48
+                              Y: =(Parent.TemplateHeight - Self.Height) / 2
+                        - shpRcvSep:
+                            Control: Rectangle@2.3.0
+                            Properties:
+                              Fill: =RGBA(226, 230, 239, 1)
+                              Height: =1
+                              Width: =Parent.TemplateWidth
+                              Y: =Parent.TemplateHeight - 1
+                  - txtRcvEmpty:
+                      Control: ModernText@1.0.2
+                      Properties:
+                        Align: =Align.Center
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =RGBA(100, 112, 130, 1)
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        Size: =14
+                        Text: =If(IsBlank(ddRcvArea.Selected), "Pick the area that receives the goods.", "No catalog item matches the search.")
+                        Visible: =IsBlank(ddRcvArea.Selected) Or IsEmpty(galRcv.AllItems)
+            - conRcvCart:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =80
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingBottom: =8
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =8
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Visible: =!IsEmpty(colRcvM)
+                Children:
+                  - conRcvCartIn:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.Semibold
+                        Fill: =RGBA(0, 18, 107, 1)
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =6
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingLeft: =18
+                        PaddingRight: =8
+                        RadiusBottomLeft: =16
+                        RadiusBottomRight: =16
+                        RadiusTopLeft: =16
+                        RadiusTopRight: =16
+                      Children:
+                        - txtRcvCartSum:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              Color: =RGBA(255, 255, 255, 1)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =13
+                              Text: |-
+                                =With({n: CountRows(colRcvM), m: Sum(colRcvM, Qty)}, Text(n) & If(n = 1, " item", " items") & "  ·  " & Text(m) & " pcs" & Char(10) & "Ready to receive")
+                        - btnRcvCartClear:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Empty the receive list"
+                              Appearance: =ButtonAppearance.Subtle
+                              Color: =RGBA(255, 255, 255, 0.85)
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              OnSelect: =Clear(colRcvM)
+                              Size: =13
+                              Text: ="Clear"
+                              Width: =70
+                        - btnRcvCartGo:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Review and receive"
+                              BasePaletteColor: =RGBA(0, 120, 212, 1)
+                              Color: =RGBA(255, 255, 255, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Bold
+                              Height: =44
+                              Icon: ="ArrowRight"
+                              Layout: =ButtonLayout.IconAfter
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =UpdateContext({locRcvConfirm: true})
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                              Size: =14
+                              Text: ="Receive"
+                              Width: =140
+            - cmpRcvTabBar:
+                Control: CanvasComponent
+                ComponentName: cmpTabBar
+                Properties:
+                  ActiveTab: ="Receive"
+                  AlignInContainer: =AlignInContainer.Stretch
+                  Height: =72
+                  LayoutMinHeight: =72
+                  LayoutMinWidth: =0
+      - conRcvDlg:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(0, 0, 0, 0.45)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutJustifyContent: =LayoutJustifyContent.End
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Visible: =locRcvConfirm
+            Width: =Parent.Width
+          Children:
+            - conRcvSheet:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =Min(Parent.Height * 0.85, 236 + 104 * CountRows(colRcvM))
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =12
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingBottom: =20
+                  PaddingLeft: =20
+                  PaddingRight: =20
+                  PaddingTop: =10
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =20
+                  RadiusTopRight: =20
+                Children:
+                  - conRcvHandle:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.None
+                        Fill: =RGBA(209, 213, 219, 1)
+                        FillPortions: =0
+                        Height: =4
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =2
+                        RadiusBottomRight: =2
+                        RadiusTopLeft: =2
+                        RadiusTopRight: =2
+                        Width: =44
+                  - txtRcvDlgTitle:
+                      Control: ModernText@1.0.2
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =RGBA(31, 41, 55, 1)
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Bold
+                        Height: =32
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =20
+                        Text: ="Confirm receive"
+                        Wrap: =false
+                  - txtRcvDlgSub:
+                      Control: ModernText@1.0.2
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =RGBA(100, 112, 130, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =40
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =13
+                        Text: ="Into " & ddRcvArea.Selected.Name & "  ·  " & Text(CountRows(colRcvM)) & " item(s), " & Text(Sum(colRcvM, Qty)) & " pcs. Rack is optional."
+                  - galRcvDlg:
+                      Control: Gallery@2.15.0
+                      Variant: Vertical
+                      Properties:
+                        AccessibleLabel: ="Items to receive"
+                        Fill: =RGBA(226, 230, 239, 1)
+                        Items: =colRcvM
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        Selectable: =false
+                        TemplateFill: =RGBA(255, 255, 255, 1)
+                        TemplatePadding: =1
+                        TemplateSize: =100
+                      Children:
+                        - txtRcvDlgItem:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =24
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =13
+                              Text: =ThisItem.Item.name
+                              Width: =Parent.TemplateWidth - 96
+                              Wrap: =false
+                              X: =8
+                              Y: =10
+                        - txtRcvDlgQty:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              Align: =Align.Right
+                              Color: =RGBA(0, 18, 107, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Bold
+                              Height: =24
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =16
+                              Text: ="x " & Text(ThisItem.Qty)
+                              Width: =80
+                              Wrap: =false
+                              X: =Parent.TemplateWidth - Self.Width - 8
+                              Y: =10
+                        - txtRcvDlgRackLbl:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              Color: =RGBA(100, 112, 130, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =40
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =12
+                              Text: ="Rack"
+                              Width: =40
+                              Wrap: =false
+                              X: =8
+                              Y: =46
+                        - ddRcvDlgRack:
+                            Control: ModernDropdown@1.0.4
+                            Properties:
+                              AccessibleLabel: ="Rack for " & ThisItem.Item.name & " (optional)"
+                              Appearance: =Appearance.Outline
+                              BorderColor: =RGBA(226, 230, 239, 1)
+                              Default: |-
+                                ={Name: ThisItem.RackName, dis_rack: ThisItem.RackId}
+                              Font: =Font.'Segoe UI'
+                              Height: =40
+                              ItemDisplayText: =ThisItem.Name
+                              Items: |-
+                                =Ungroup(
+                                    Table(
+                                        {o: Table({Name: "(No rack)", dis_rack: nfNoRack})},
+                                        {o: ForAll(Sort(Filter(dis_racks, area.dis_area = ddRcvArea.Selected.dis_area), Name) As r, {Name: r.Name, dis_rack: r.dis_rack})}
+                                    ),
+                                    o
+                                )
+                              OnChange: |-
+                                =UpdateIf(colRcvM, itemId = ThisItem.itemId, {RackId: Self.Selected.dis_rack, RackName: Self.Selected.Name})
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                              Size: =13
+                              Width: =Parent.TemplateWidth - 60
+                              X: =52
+                              Y: =46
+                  - conRcvDlgBtns:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =48
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =12
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - btnRcvDlgCancel:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Cancel"
+                              Appearance: =ButtonAppearance.Outline
+                              DisplayMode: =If(locRcvBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              Height: =48
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =UpdateContext({locRcvConfirm: false})
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                              Size: =14
+                              Text: ="Cancel"
+                        - btnRcvDlgOk:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Confirm receive"
+                              BasePaletteColor: =RGBA(0, 18, 107, 1)
+                              DisplayMode: =If(locRcvBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =48
+                              Icon: ="Checkmark"
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =UpdateContext({locRcvBusy: true});
+                                If(
+                                    IsBlank(ddRcvArea.Selected),
+                                    Notify("Pick the area that receives the goods.", NotificationType.Error),
+                                    IsEmpty(colRcvM),
+                                    Notify("The receive list is empty.", NotificationType.Error),
+                                    !IsEmpty(Filter(colRcvM, Qty < 1)),
+                                    Notify("Every item needs a qty of at least 1.", NotificationType.Error),
+                                    With(
+                                        {
+                                            ar: LookUp(dis_areas, dis_area = ddRcvArea.Selected.dis_area),
+                                            aid: ddRcvArea.Selected.dis_area,
+                                            varLastTrx: First(Sort(dis_trx_headers, 'Created On', SortOrder.Descending)).transaction_number
+                                        },
+                                        With(
+                                            {trxNo: Text(Now(), "dd/mm/yy/") & Text(If(IsBlank(varLastTrx), 1, Value(Right(varLastTrx, 4)) + 1), "0000")},
+                                            With(
+                                                {
+                                                    hdr: Patch(
+                                                        dis_trx_headers,
+                                                        Defaults(dis_trx_headers),
+                                                        {
+                                                            transaction_number: trxNo,
+                                                            type: 'type (dis_trx_headers)'.Receive,
+                                                            area_to: ar
+                                                        }
+                                                    )
+                                                },
+                                                // 1 detail per line; stock goes up in the area; a chosen rack is stored on the stock row
+                                                ForAll(
+                                                    colRcvM As c,
+                                                    Patch(
+                                                        dis_trx_details,
+                                                        Defaults(dis_trx_details),
+                                                        {header_id: hdr, PK: trxNo & "-" & Text(RandBetween(1000, 9999)), item: c.Item, qty: c.Qty}
+                                                    );
+                                                    With(
+                                                        {
+                                                            st: With({iid: c.itemId}, LookUp(dis_stocks, dis_item_v2.dis_item_v2 = iid And dis_area.dis_area = aid)),
+                                                            rk: If(c.RackId = nfNoRack, Blank(), With({rid: c.RackId}, LookUp(dis_racks, dis_rack = rid)))
+                                                        },
+                                                        If(
+                                                            IsBlank(st),
+                                                            Patch(
+                                                                dis_stocks,
+                                                                Defaults(dis_stocks),
+                                                                {
+                                                                    PK: "STK-" & Text(Now(), "yyMMddHHmmss") & "-" & Text(RandBetween(10, 99)),
+                                                                    dis_item_v2: c.Item,
+                                                                    dis_area: ar,
+                                                                    qty: c.Qty,
+                                                                    rack: rk
+                                                                }
+                                                            ),
+                                                            // "(No rack)" keeps the rack the stock row already has
+                                                            Patch(dis_stocks, st, {qty: st.qty + c.Qty, rack: If(IsBlank(rk), st.rack, rk), inactive: false})
+                                                        )
+                                                    )
+                                                );
+                                                Clear(colRcvM);
+                                                Reset(inpRcvSearch);
+                                                UpdateContext({locRcvConfirm: false});
+                                                Notify("Receive " & trxNo & " saved & stock updated!", NotificationType.Success)
+                                            )
+                                        )
+                                    )
+                                );
+                                UpdateContext({locRcvBusy: false})
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                              Size: =14
+                              Text: =If(locRcvBusy, "Saving...", "Receive")

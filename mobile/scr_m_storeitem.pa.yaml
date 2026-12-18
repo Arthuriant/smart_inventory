@@ -1,0 +1,309 @@
+Screens:
+  scr_m_storeitem:
+    Properties:
+      Fill: =RGBA(244, 246, 250, 1)
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+    Children:
+      - conStoreRoot:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(244, 246, 250, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - cmpStoreHeader:
+                Control: CanvasComponent
+                ComponentName: cmpHeader
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  Height: =88
+                  LayoutMinHeight: =88
+                  LayoutMinWidth: =0
+                  Title: ="Store Item (SAP)"
+            - conStoreBody:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =10
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingBottom: =8
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =12
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - conStoreSearchRow:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =44
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =4
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - inpStoreSearch:
+                            Control: ModernTextInput@1.1.4
+                            Properties:
+                              AccessibleLabel: ="Search material or description"
+                              Appearance: =Appearance.Outline
+                              BorderColor: =RGBA(226, 230, 239, 1)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingLeft: =16
+                              Placeholder: ="Search material or description"
+                              RadiusBottomLeft: =22
+                              RadiusBottomRight: =22
+                              RadiusTopLeft: =22
+                              RadiusTopRight: =22
+                              Size: =14
+                              TriggerOutput: =TriggerOutput.Delayed
+                              Type: =TextInputType.Search
+                        - btnStoreReset:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Reset filter"
+                              Appearance: =ButtonAppearance.Subtle
+                              Color: =RGBA(0, 18, 107, 1)
+                              Height: =44
+                              Icon: ="ArrowReset"
+                              Layout: =ButtonLayout.IconOnly
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Reset(inpStoreSearch);
+                                Reset(ddStorePlant);
+                                Reset(ddStoreStock)
+                              RadiusBottomLeft: =22
+                              RadiusBottomRight: =22
+                              RadiusTopLeft: =22
+                              RadiusTopRight: =22
+                              Size: =18
+                              Text: ="Reset filter"
+                              Width: =44
+                  - conStoreDdRow:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =40
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - ddStorePlant:
+                            Control: ModernDropdown@1.0.4
+                            Properties:
+                              AccessibleLabel: ="Filter plant"
+                              Appearance: =Appearance.Outline
+                              BorderColor: =RGBA(226, 230, 239, 1)
+                              Default: |-
+                                ={Value: "All plants"}
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              Height: =40
+                              ItemDisplayText: =ThisItem.Value
+                              Items: =["All plants", "3781", "3790", "3795", "3796", "3801"]
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              RadiusBottomLeft: =20
+                              RadiusBottomRight: =20
+                              RadiusTopLeft: =20
+                              RadiusTopRight: =20
+                              Size: =13
+                        - ddStoreStock:
+                            Control: ModernDropdown@1.0.4
+                            Properties:
+                              AccessibleLabel: ="Filter stock"
+                              Appearance: =Appearance.Outline
+                              BorderColor: =RGBA(226, 230, 239, 1)
+                              Default: |-
+                                ={Value: "All stock"}
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              Height: =40
+                              ItemDisplayText: =ThisItem.Value
+                              Items: =["All stock", "In stock", "Zero stock"]
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              RadiusBottomLeft: =20
+                              RadiusBottomRight: =20
+                              RadiusTopLeft: =20
+                              RadiusTopRight: =20
+                              Size: =13
+                  - txtStoreSource:
+                      Control: ModernText@1.0.2
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =RGBA(100, 112, 130, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =18
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =4
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =11
+                        Text: ="SAP MB52 · updated " & Text(First(Sort(dis_storeitems, 'Modified On', SortOrder.Descending)).'Modified On', "dd mmm yyyy hh:mm")
+                        Wrap: =false
+                  - galStore:
+                      Control: Gallery@2.15.0
+                      Variant: Vertical
+                      Properties:
+                        AccessibleLabel: ="Store items"
+                        Fill: =RGBA(226, 230, 239, 1)
+                        Items: |-
+                          =With(
+                              {
+                                  s: Trim(inpStoreSearch.Text) & "",
+                                  pl: If(ddStorePlant.Selected.Value = "All plants", "", ddStorePlant.Selected.Value & ""),
+                                  st: ddStoreStock.Selected.Value & ""
+                              },
+                              With(
+                                  {
+                                      lo: If(st = "In stock", 0.001, -1000000000000),
+                                      hi: If(st = "Zero stock", 0, 1000000000000)
+                                  },
+                                  // Delegated to Dataverse (same filter as the desktop Find Store Item screen)
+                                  Sort(Filter(dis_storeitems, pl in Plant, QTY >= lo, QTY <= hi, s in Material Or s in 'Material Description'), 'Material Description')
+                              )
+                          )
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        Selectable: =false
+                        ShowScrollbar: =false
+                        TemplateFill: =RGBA(255, 255, 255, 1)
+                        TemplatePadding: =0
+                        TemplateSize: =78
+                        Visible: =!IsEmpty(galStore.AllItems)
+                      Children:
+                        - txtStoreDesc:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =38
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =13
+                              Text: =ThisItem.'Material Description'
+                              VerticalAlign: =VerticalAlign.Top
+                              Width: =Parent.TemplateWidth - 132
+                              X: =14
+                              Y: =10
+                        - txtStoreMeta:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              Color: =RGBA(100, 112, 130, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =18
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =11
+                              Text: ="Material " & ThisItem.Material & "  ·  Plant " & ThisItem.Plant
+                              Width: =Parent.TemplateWidth - 132
+                              Wrap: =false
+                              X: =14
+                              Y: =50
+                        - txtStoreQty:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              Align: =Align.Right
+                              Color: =If(ThisItem.QTY > 0, RGBA(16, 124, 65, 1), RGBA(196, 43, 28, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Bold
+                              Height: =28
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =18
+                              Text: =Text(ThisItem.QTY, If(Mod(ThisItem.QTY, 1) = 0, "#,##0", "#,##0.###"))
+                              Width: =104
+                              Wrap: =false
+                              X: =Parent.TemplateWidth - Self.Width - 14
+                              Y: =12
+                        - txtStoreUom:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              Align: =Align.Right
+                              Color: =RGBA(100, 112, 130, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =18
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =11
+                              Text: =If(ThisItem.QTY > 0, ThisItem.UoM, "Zero stock")
+                              Width: =104
+                              Wrap: =false
+                              X: =Parent.TemplateWidth - Self.Width - 14
+                              Y: =44
+                        - shpStoreSep:
+                            Control: Rectangle@2.3.0
+                            Properties:
+                              Fill: =RGBA(226, 230, 239, 1)
+                              Height: =1
+                              Width: =Parent.TemplateWidth
+                              Y: =Parent.TemplateHeight - 1
+                  - txtStoreEmpty:
+                      Control: ModernText@1.0.2
+                      Properties:
+                        Align: =Align.Center
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Color: =RGBA(100, 112, 130, 1)
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        Size: =14
+                        Text: ="No store item matches the filter."
+                        Visible: =IsEmpty(galStore.AllItems)
+            - cmpStoreTabBar:
+                Control: CanvasComponent
+                ComponentName: cmpTabBar
+                Properties:
+                  ActiveTab: ="Store"
+                  AlignInContainer: =AlignInContainer.Stretch
+                  Height: =72
+                  LayoutMinHeight: =72
+                  LayoutMinWidth: =0

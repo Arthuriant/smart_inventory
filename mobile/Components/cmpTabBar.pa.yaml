@@ -1,0 +1,456 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+ComponentDefinitions:
+  cmpTabBar:
+    DefinitionType: CanvasComponent
+    AccessAppScope: true
+    CustomProperties:
+      ActiveTab:
+        PropertyKind: Input
+        DisplayName: ActiveTab
+        Description: 'Active tab: Consume, Receive, Store, History or Dashboard'
+        DataType: Text
+        Default: =""
+    Properties:
+      Height: =72
+    Children:
+      - conTbRoot:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.Semilight
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =cmpTabBar.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Horizontal
+            PaddingBottom: =6
+            PaddingLeft: =4
+            PaddingRight: =4
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Width: =cmpTabBar.Width
+          Children:
+            - conTbCons:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =2
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - conTbConsInd:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.None
+                        Fill: =If(cmpTabBar.ActiveTab = "Consume", RGBA(226, 234, 252, 1), RGBA(0, 0, 0, 0))
+                        FillPortions: =0
+                        Height: =32
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =16
+                        RadiusBottomRight: =16
+                        RadiusTopLeft: =16
+                        RadiusTopRight: =16
+                        Width: =56
+                      Children:
+                        - btnTbConsIco:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Open Consume"
+                              Appearance: =ButtonAppearance.Transparent
+                              Color: =If(cmpTabBar.ActiveTab = "Consume", RGBA(0, 18, 107, 1), RGBA(100, 112, 130, 1))
+                              FillPortions: =1
+                              Height: =32
+                              Icon: ="Wrench"
+                              IconStyle: =If(cmpTabBar.ActiveTab = "Consume", IconStyle.Filled, IconStyle.Outline)
+                              Layout: =ButtonLayout.IconOnly
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              OnSelect: =If(cmpTabBar.ActiveTab <> "Consume", Navigate(scr_m_consume, ScreenTransition.None))
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              RadiusBottomLeft: =16
+                              RadiusBottomRight: =16
+                              RadiusTopLeft: =16
+                              RadiusTopRight: =16
+                              Size: =20
+                              Text: ="Consume"
+                  - btnTbCons:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Open Consume"
+                        Appearance: =ButtonAppearance.Transparent
+                        Color: =If(cmpTabBar.ActiveTab = "Consume", RGBA(0, 18, 107, 1), RGBA(100, 112, 130, 1))
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =If(cmpTabBar.ActiveTab = "Consume", FontWeight.Bold, FontWeight.Normal)
+                        Height: =22
+                        Layout: =ButtonLayout.TextOnly
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        OnSelect: =If(cmpTabBar.ActiveTab <> "Consume", Navigate(scr_m_consume, ScreenTransition.None))
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Size: =10
+                        Text: ="Consume"
+                        Width: =Parent.Width
+            - conTbRcv:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =2
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - conTbRcvInd:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.None
+                        Fill: =If(cmpTabBar.ActiveTab = "Receive", RGBA(226, 234, 252, 1), RGBA(0, 0, 0, 0))
+                        FillPortions: =0
+                        Height: =32
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =16
+                        RadiusBottomRight: =16
+                        RadiusTopLeft: =16
+                        RadiusTopRight: =16
+                        Width: =56
+                      Children:
+                        - btnTbRcvIco:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Open Receive"
+                              Appearance: =ButtonAppearance.Transparent
+                              Color: =If(cmpTabBar.ActiveTab = "Receive", RGBA(0, 18, 107, 1), RGBA(100, 112, 130, 1))
+                              FillPortions: =1
+                              Height: =32
+                              Icon: ="ArrowDownload"
+                              IconStyle: =If(cmpTabBar.ActiveTab = "Receive", IconStyle.Filled, IconStyle.Outline)
+                              Layout: =ButtonLayout.IconOnly
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              OnSelect: =If(cmpTabBar.ActiveTab <> "Receive", Navigate(scr_m_receive, ScreenTransition.None))
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              RadiusBottomLeft: =16
+                              RadiusBottomRight: =16
+                              RadiusTopLeft: =16
+                              RadiusTopRight: =16
+                              Size: =20
+                              Text: ="Receive"
+                  - btnTbRcv:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Open Receive"
+                        Appearance: =ButtonAppearance.Transparent
+                        Color: =If(cmpTabBar.ActiveTab = "Receive", RGBA(0, 18, 107, 1), RGBA(100, 112, 130, 1))
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =If(cmpTabBar.ActiveTab = "Receive", FontWeight.Bold, FontWeight.Normal)
+                        Height: =22
+                        Layout: =ButtonLayout.TextOnly
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        OnSelect: =If(cmpTabBar.ActiveTab <> "Receive", Navigate(scr_m_receive, ScreenTransition.None))
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Size: =10
+                        Text: ="Receive"
+                        Width: =Parent.Width
+            - conTbStore:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =2
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - conTbStoreInd:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.None
+                        Fill: =If(cmpTabBar.ActiveTab = "Store", RGBA(226, 234, 252, 1), RGBA(0, 0, 0, 0))
+                        FillPortions: =0
+                        Height: =32
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =16
+                        RadiusBottomRight: =16
+                        RadiusTopLeft: =16
+                        RadiusTopRight: =16
+                        Width: =56
+                      Children:
+                        - btnTbStoreIco:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Open Store Item"
+                              Appearance: =ButtonAppearance.Transparent
+                              Color: =If(cmpTabBar.ActiveTab = "Store", RGBA(0, 18, 107, 1), RGBA(100, 112, 130, 1))
+                              FillPortions: =1
+                              Height: =32
+                              Icon: ="Search"
+                              IconStyle: =If(cmpTabBar.ActiveTab = "Store", IconStyle.Filled, IconStyle.Outline)
+                              Layout: =ButtonLayout.IconOnly
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              OnSelect: =If(cmpTabBar.ActiveTab <> "Store", Navigate(scr_m_storeitem, ScreenTransition.None))
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              RadiusBottomLeft: =16
+                              RadiusBottomRight: =16
+                              RadiusTopLeft: =16
+                              RadiusTopRight: =16
+                              Size: =20
+                              Text: ="Store Item"
+                  - btnTbStore:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Open Store Item"
+                        Appearance: =ButtonAppearance.Transparent
+                        Color: =If(cmpTabBar.ActiveTab = "Store", RGBA(0, 18, 107, 1), RGBA(100, 112, 130, 1))
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =If(cmpTabBar.ActiveTab = "Store", FontWeight.Bold, FontWeight.Normal)
+                        Height: =22
+                        Layout: =ButtonLayout.TextOnly
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        OnSelect: =If(cmpTabBar.ActiveTab <> "Store", Navigate(scr_m_storeitem, ScreenTransition.None))
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Size: =10
+                        Text: ="Store Item"
+                        Width: =Parent.Width
+            - conTbHist:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =2
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - conTbHistInd:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.None
+                        Fill: =If(cmpTabBar.ActiveTab = "History", RGBA(226, 234, 252, 1), RGBA(0, 0, 0, 0))
+                        FillPortions: =0
+                        Height: =32
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =16
+                        RadiusBottomRight: =16
+                        RadiusTopLeft: =16
+                        RadiusTopRight: =16
+                        Width: =56
+                      Children:
+                        - btnTbHistIco:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Open History"
+                              Appearance: =ButtonAppearance.Transparent
+                              Color: =If(cmpTabBar.ActiveTab = "History", RGBA(0, 18, 107, 1), RGBA(100, 112, 130, 1))
+                              FillPortions: =1
+                              Height: =32
+                              Icon: ="History"
+                              IconStyle: =If(cmpTabBar.ActiveTab = "History", IconStyle.Filled, IconStyle.Outline)
+                              Layout: =ButtonLayout.IconOnly
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              OnSelect: =If(cmpTabBar.ActiveTab <> "History", Navigate(scr_m_history, ScreenTransition.None))
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              RadiusBottomLeft: =16
+                              RadiusBottomRight: =16
+                              RadiusTopLeft: =16
+                              RadiusTopRight: =16
+                              Size: =20
+                              Text: ="History"
+                  - btnTbHist:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Open History"
+                        Appearance: =ButtonAppearance.Transparent
+                        Color: =If(cmpTabBar.ActiveTab = "History", RGBA(0, 18, 107, 1), RGBA(100, 112, 130, 1))
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =If(cmpTabBar.ActiveTab = "History", FontWeight.Bold, FontWeight.Normal)
+                        Height: =22
+                        Layout: =ButtonLayout.TextOnly
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        OnSelect: =If(cmpTabBar.ActiveTab <> "History", Navigate(scr_m_history, ScreenTransition.None))
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Size: =10
+                        Text: ="History"
+                        Width: =Parent.Width
+            - conTbDash:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =2
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - conTbDashInd:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.None
+                        Fill: =If(cmpTabBar.ActiveTab = "Dashboard", RGBA(226, 234, 252, 1), RGBA(0, 0, 0, 0))
+                        FillPortions: =0
+                        Height: =32
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =16
+                        RadiusBottomRight: =16
+                        RadiusTopLeft: =16
+                        RadiusTopRight: =16
+                        Width: =56
+                      Children:
+                        - btnTbDashIco:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Open Dashboard"
+                              Appearance: =ButtonAppearance.Transparent
+                              Color: =If(cmpTabBar.ActiveTab = "Dashboard", RGBA(0, 18, 107, 1), RGBA(100, 112, 130, 1))
+                              FillPortions: =1
+                              Height: =32
+                              Icon: ="Home"
+                              IconStyle: =If(cmpTabBar.ActiveTab = "Dashboard", IconStyle.Filled, IconStyle.Outline)
+                              Layout: =ButtonLayout.IconOnly
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              OnSelect: =If(cmpTabBar.ActiveTab <> "Dashboard", Navigate(scr_m_dashboard, ScreenTransition.None))
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              RadiusBottomLeft: =16
+                              RadiusBottomRight: =16
+                              RadiusTopLeft: =16
+                              RadiusTopRight: =16
+                              Size: =20
+                              Text: ="Dashboard"
+                  - btnTbDash:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Open Dashboard"
+                        Appearance: =ButtonAppearance.Transparent
+                        Color: =If(cmpTabBar.ActiveTab = "Dashboard", RGBA(0, 18, 107, 1), RGBA(100, 112, 130, 1))
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =If(cmpTabBar.ActiveTab = "Dashboard", FontWeight.Bold, FontWeight.Normal)
+                        Height: =22
+                        Layout: =ButtonLayout.TextOnly
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        OnSelect: =If(cmpTabBar.ActiveTab <> "Dashboard", Navigate(scr_m_dashboard, ScreenTransition.None))
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Size: =10
+                        Text: ="Dashboard"
+                        Width: =Parent.Width
