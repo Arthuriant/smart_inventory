@@ -332,6 +332,18 @@ Screens:
                                                 Size: =13
                                                 TriggerOutput: =TriggerOutput.Delayed
                                                 Type: =TextInputType.Search
+                                    - chkConsNA:
+                                        Control: ModernCheckbox
+                                        Properties:
+                                          AccessibleLabel: ="Show non-active stock"
+                                          AlignInContainer: =AlignInContainer.End
+                                          Font: =Font.'Segoe UI'
+                                          Height: =36
+                                          Label: ="Show non-active"
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          Size: =12
+                                          Width: =140
                                     - icoConsReset:
                                         Control: ModernIcon
                                         Properties:
@@ -346,7 +358,8 @@ Screens:
                                             =Reset(ddConsCat);
                                             Reset(ddConsArea);
                                             Reset(ddConsRack);
-                                            Reset(inpConsSearch)
+                                            Reset(inpConsSearch);
+                                            Reset(chkConsNA)
                                           PaddingBottom: =8
                                           PaddingLeft: =8
                                           PaddingRight: =8
@@ -378,13 +391,13 @@ Screens:
                                         Properties:
                                           AccessibleLabel: ="Available stock"
                                           Fill: =RGBA(244, 246, 250, 1)
-                                          Items: "=Filter(\n    // filter server (delegasi); pencarian teks di bawah berjalan lokal atas hasil ini\n    Filter(\n    dis_stocks,\n    \n    // 1. Filter Kategori (Langsung 1 level)\n    IsBlank(ddConsCat.Selected) Or dis_item_v2.dis_category_item.dis_category_item = ddConsCat.Selected.dis_category_item,\n    \n    // 2. Filter Area (opsional, hanya filter tampilan)\n    IsBlank(ddConsArea.Selected) Or dis_area.dis_area = ddConsArea.Selected.dis_area,\n    \n    // 2a. Filter Rak (opsional)\n    IsBlank(ddConsRack.Selected) Or rack.dis_rack = ddConsRack.Selected.dis_rack,\n    \n    // 2b. RBAC: non-admin hanya melihat stok di area yang di-assign\n    dis_area.dis_area in nfMyAreaIds,\n    \n    // 2c. Stok yang di-nonaktifkan di area ini (tidak direstok lagi) disembunyikan\n    Not(inactive = true)\n    ),\n    \n    // 3. Pencarian teks: di bagian mana pun nama / BPN / SPN, semua kata yang diketik harus ada (urutan bebas)\n    IsEmpty(Filter(Split(Trim(inpConsSearch.Text), \" \"), !IsBlank(Value) And !(Value in dis_item_v2.name & \" \" & dis_item_v2.part_number & \" \" & dis_item_v2.client_number)))\n)"
+                                          Items: "=Filter(\n    // filter server (delegasi); pencarian teks di bawah berjalan lokal atas hasil ini\n    Filter(\n    dis_stocks,\n    \n    // 1. Filter Kategori (Langsung 1 level)\n    IsBlank(ddConsCat.Selected) Or dis_item_v2.dis_category_item.dis_category_item = ddConsCat.Selected.dis_category_item,\n    \n    // 2. Filter Area (opsional, hanya filter tampilan)\n    IsBlank(ddConsArea.Selected) Or dis_area.dis_area = ddConsArea.Selected.dis_area,\n    \n    // 2a. Filter Rak (opsional)\n    IsBlank(ddConsRack.Selected) Or rack.dis_rack = ddConsRack.Selected.dis_rack,\n    \n    // 2b. RBAC: non-admin hanya melihat stok di area yang di-assign\n    dis_area.dis_area in nfMyAreaIds,\n    \n    // 2c. Stok yang di-nonaktifkan di area ini disembunyikan, kecuali Show non-active dicentang\n    chkConsNA.Checked Or Not(inactive = true)\n    ),\n    \n    // 3. Pencarian teks: di bagian mana pun nama / BPN / SPN, semua kata yang diketik harus ada (urutan bebas)\n    IsEmpty(Filter(Split(Trim(inpConsSearch.Text), \" \"), !IsBlank(Value) And !(Value in dis_item_v2.name & \" \" & dis_item_v2.part_number & \" \" & dis_item_v2.client_number)))\n)"
                                           LayoutMinHeight: =0
                                           LayoutMinWidth: =0
                                           TabIndex: =0
                                           TemplatePadding: =8
                                           TemplateSize: =376
-                                          Visible: "=!IsEmpty(Filter(\n    // filter server (delegasi); pencarian teks di bawah berjalan lokal atas hasil ini\n    Filter(\n    dis_stocks,\n    \n    // 1. Filter Kategori (Langsung 1 level)\n    IsBlank(ddConsCat.Selected) Or dis_item_v2.dis_category_item.dis_category_item = ddConsCat.Selected.dis_category_item,\n    \n    // 2. Filter Area (opsional, hanya filter tampilan)\n    IsBlank(ddConsArea.Selected) Or dis_area.dis_area = ddConsArea.Selected.dis_area,\n    \n    // 2a. Filter Rak (opsional)\n    IsBlank(ddConsRack.Selected) Or rack.dis_rack = ddConsRack.Selected.dis_rack,\n    \n    // 2b. RBAC: non-admin hanya melihat stok di area yang di-assign\n    dis_area.dis_area in nfMyAreaIds,\n    \n    // 2c. Stok yang di-nonaktifkan di area ini (tidak direstok lagi) disembunyikan\n    Not(inactive = true)\n    ),\n    \n    // 3. Pencarian teks: di bagian mana pun nama / BPN / SPN, semua kata yang diketik harus ada (urutan bebas)\n    IsEmpty(Filter(Split(Trim(inpConsSearch.Text), \" \"), !IsBlank(Value) And !(Value in dis_item_v2.name & \" \" & dis_item_v2.part_number & \" \" & dis_item_v2.client_number)))\n))"
+                                          Visible: "=!IsEmpty(Filter(\n    // filter server (delegasi); pencarian teks di bawah berjalan lokal atas hasil ini\n    Filter(\n    dis_stocks,\n    \n    // 1. Filter Kategori (Langsung 1 level)\n    IsBlank(ddConsCat.Selected) Or dis_item_v2.dis_category_item.dis_category_item = ddConsCat.Selected.dis_category_item,\n    \n    // 2. Filter Area (opsional, hanya filter tampilan)\n    IsBlank(ddConsArea.Selected) Or dis_area.dis_area = ddConsArea.Selected.dis_area,\n    \n    // 2a. Filter Rak (opsional)\n    IsBlank(ddConsRack.Selected) Or rack.dis_rack = ddConsRack.Selected.dis_rack,\n    \n    // 2b. RBAC: non-admin hanya melihat stok di area yang di-assign\n    dis_area.dis_area in nfMyAreaIds,\n    \n    // 2c. Stok yang di-nonaktifkan di area ini disembunyikan, kecuali Show non-active dicentang\n    chkConsNA.Checked Or Not(inactive = true)\n    ),\n    \n    // 3. Pencarian teks: di bagian mana pun nama / BPN / SPN, semua kata yang diketik harus ada (urutan bebas)\n    IsEmpty(Filter(Split(Trim(inpConsSearch.Text), \" \"), !IsBlank(Value) And !(Value in dis_item_v2.name & \" \" & dis_item_v2.part_number & \" \" & dis_item_v2.client_number)))\n))"
                                           WrapCount: =4
                                         Children:
                                           - conConsRow:
@@ -449,11 +462,11 @@ Screens:
                                                     Properties:
                                                       AccessibleLabel: ="Stock " & Text(ThisItem.qty) & " in " & ThisItem.dis_area.Name
                                                       AlignInContainer: =AlignInContainer.Start
-                                                      Content: =Text(ThisItem.qty) & " " & Text(ThisItem.dis_item_v2.uom) & " · " & ThisItem.dis_area.Name
+                                                      Content: =If(ThisItem.inactive = true, "Non-active · ", "") & Text(ThisItem.qty) & " " & Text(ThisItem.dis_item_v2.uom) & " · " & ThisItem.dis_area.Name
                                                       FontWeight: =FontWeight.Semibold
                                                       Height: =24
                                                       Appearance: =BadgeAppearance.Tint
-                                                      Intent: =If(ThisItem.qty <= 0, BadgeIntent.Critical, BadgeIntent.Informative)
+                                                      Intent: =If(ThisItem.inactive = true, BadgeIntent.Neutral, ThisItem.qty <= 0, BadgeIntent.Critical, BadgeIntent.Informative)
                                                       LayoutMinHeight: =0
                                                       LayoutMinWidth: =0
                                                       Shape: =BadgeShape.Rounded
@@ -502,7 +515,7 @@ Screens:
                                                       PaddingRight: =0
                                                       PaddingTop: =0
                                                       Text: =""
-                                                      Visible: =ThisItem.qty > 0
+                                                      Visible: =(ThisItem.qty > 0 And !(ThisItem.inactive = true))
                                                 - btnConsNa:
                                                     Control: ModernButton
                                                     Properties:
@@ -523,7 +536,33 @@ Screens:
                                                       RadiusTopRight: =8
                                                       Size: =13
                                                       Text: ="Non-active in this area"
-                                                      Visible: =ThisItem.qty <= 0
+                                                      Visible: =ThisItem.qty <= 0 And !(ThisItem.inactive = true)
+                                                - btnConsActv:
+                                                    Control: ModernButton
+                                                    Properties:
+                                                      AccessibleLabel: ="Activate " & ThisItem.dis_item_v2.name & " in " & ThisItem.dis_area.Name
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Appearance: =ButtonAppearance.Secondary
+                                                      Color: =RGBA(16, 124, 65, 1)
+                                                      Font: =Font.'Segoe UI'
+                                                      Height: =48
+                                                      Icon: ="Eye"
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
+                                                      OnSelect: |-
+                                                        =Patch(dis_stocks, LookUp(dis_stocks, dis_stock = ThisItem.dis_stock), {inactive: false});
+                                                        If(
+                                                            IsEmpty(Errors(dis_stocks)),
+                                                            Notify("Active again in " & ThisItem.dis_area.Name & ".", NotificationType.Success),
+                                                            Notify("Failed to update stock. " & First(Errors(dis_stocks)).Message, NotificationType.Error)
+                                                        )
+                                                      RadiusBottomLeft: =8
+                                                      RadiusBottomRight: =8
+                                                      RadiusTopLeft: =8
+                                                      RadiusTopRight: =8
+                                                      Size: =13
+                                                      Text: ="Activate in this area"
+                                                      Visible: =ThisItem.inactive = true
                                                 - txtConsWarn:
                                                     Control: ModernText
                                                     Properties:
@@ -565,7 +604,7 @@ Screens:
                                                 RadiusTopRight: =8
                                                 Size: =18
                                                 Text: ="−"
-                                                Visible: =ThisItem.qty > 0
+                                                Visible: =(ThisItem.qty > 0 And !(ThisItem.inactive = true))
                                                 Width: =40
                                                 X: =8
                                                 Y: =302
@@ -596,7 +635,7 @@ Screens:
                                                 Size: =16
                                                 TriggerOutput: =TriggerOutput.Delayed
                                                 ValidationState: =If(Coalesce(LookUp(colConsSel, stockId = ThisItem.dis_stock).qty, 0) > ThisItem.qty, ValidationState.Error, ValidationState.None)
-                                                Visible: =ThisItem.qty > 0
+                                                Visible: =(ThisItem.qty > 0 And !(ThisItem.inactive = true))
                                                 Width: =Parent.TemplateWidth - 112
                                                 X: =56
                                                 Y: =302
@@ -622,10 +661,28 @@ Screens:
                                                 RadiusTopRight: =8
                                                 Size: =18
                                                 Text: ="+"
-                                                Visible: =ThisItem.qty > 0
+                                                Visible: =(ThisItem.qty > 0 And !(ThisItem.inactive = true))
                                                 Width: =40
                                                 X: =Parent.TemplateWidth - 48
                                                 Y: =302
+                                          - btnConsDet:
+                                              Control: ModernButton
+                                              Properties:
+                                                AccessibleLabel: ="Detail " & ThisItem.dis_item_v2.name
+                                                Appearance: =ButtonAppearance.Secondary
+                                                Font: =Font.'Segoe UI'
+                                                Height: =32
+                                                Icon: ="Info"
+                                                Layout: =ButtonLayout.IconOnly
+                                                OnSelect: |-
+                                                  =UpdateContext({locConsDet: ThisItem, locConsDetShow: true})
+                                                RadiusBottomLeft: =16
+                                                RadiusBottomRight: =16
+                                                RadiusTopLeft: =16
+                                                RadiusTopRight: =16
+                                                Width: =32
+                                                X: =Parent.TemplateWidth - 52
+                                                Y: =20
                                     - txtConsEmpty:
                                         Control: ModernText
                                         Properties:
@@ -642,7 +699,7 @@ Screens:
                                           PaddingTop: =0
                                           Size: =13
                                           Text: ="No stock matches the filter."
-                                          Visible: "=IsEmpty(Filter(\n    // filter server (delegasi); pencarian teks di bawah berjalan lokal atas hasil ini\n    Filter(\n    dis_stocks,\n    \n    // 1. Filter Kategori (Langsung 1 level)\n    IsBlank(ddConsCat.Selected) Or dis_item_v2.dis_category_item.dis_category_item = ddConsCat.Selected.dis_category_item,\n    \n    // 2. Filter Area (opsional, hanya filter tampilan)\n    IsBlank(ddConsArea.Selected) Or dis_area.dis_area = ddConsArea.Selected.dis_area,\n    \n    // 2a. Filter Rak (opsional)\n    IsBlank(ddConsRack.Selected) Or rack.dis_rack = ddConsRack.Selected.dis_rack,\n    \n    // 2b. RBAC: non-admin hanya melihat stok di area yang di-assign\n    dis_area.dis_area in nfMyAreaIds,\n    \n    // 2c. Stok yang di-nonaktifkan di area ini (tidak direstok lagi) disembunyikan\n    Not(inactive = true)\n    ),\n    \n    // 3. Pencarian teks: di bagian mana pun nama / BPN / SPN, semua kata yang diketik harus ada (urutan bebas)\n    IsEmpty(Filter(Split(Trim(inpConsSearch.Text), \" \"), !IsBlank(Value) And !(Value in dis_item_v2.name & \" \" & dis_item_v2.part_number & \" \" & dis_item_v2.client_number)))\n))"
+                                          Visible: "=IsEmpty(Filter(\n    // filter server (delegasi); pencarian teks di bawah berjalan lokal atas hasil ini\n    Filter(\n    dis_stocks,\n    \n    // 1. Filter Kategori (Langsung 1 level)\n    IsBlank(ddConsCat.Selected) Or dis_item_v2.dis_category_item.dis_category_item = ddConsCat.Selected.dis_category_item,\n    \n    // 2. Filter Area (opsional, hanya filter tampilan)\n    IsBlank(ddConsArea.Selected) Or dis_area.dis_area = ddConsArea.Selected.dis_area,\n    \n    // 2a. Filter Rak (opsional)\n    IsBlank(ddConsRack.Selected) Or rack.dis_rack = ddConsRack.Selected.dis_rack,\n    \n    // 2b. RBAC: non-admin hanya melihat stok di area yang di-assign\n    dis_area.dis_area in nfMyAreaIds,\n    \n    // 2c. Stok yang di-nonaktifkan di area ini disembunyikan, kecuali Show non-active dicentang\n    chkConsNA.Checked Or Not(inactive = true)\n    ),\n    \n    // 3. Pencarian teks: di bagian mana pun nama / BPN / SPN, semua kata yang diketik harus ada (urutan bebas)\n    IsEmpty(Filter(Split(Trim(inpConsSearch.Text), \" \"), !IsBlank(Value) And !(Value in dis_item_v2.name & \" \" & dis_item_v2.part_number & \" \" & dis_item_v2.client_number)))\n))"
                                           Wrap: =false
                               - conConsNaBar:
                                   Control: GroupContainer
@@ -1426,3 +1483,674 @@ Screens:
                               Size: =13
                               Text: =If(locConsBusy, "Saving...", "Consume")
                               Width: =160
+      - conConsDtOverlay:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(17, 24, 39, 0.45)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Visible: =locConsDetShow
+            Width: =Parent.Width
+          Children:
+            - conConsDtCard:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Center
+                  BorderColor: =RGBA(226, 230, 239, 1)
+                  BorderThickness: =1
+                  DropShadow: =DropShadow.Bold
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =516
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =16
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingBottom: =20
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                  PaddingTop: =20
+                  RadiusBottomLeft: =12
+                  RadiusBottomRight: =12
+                  RadiusTopLeft: =12
+                  RadiusTopRight: =12
+                  Width: =760
+                Children:
+                  - conConsDtHead:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =32
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - txtConsDtHead:
+                            Control: ModernText
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              Color: =RGBA(100, 112, 130, 1)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =20
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =12
+                              Text: ="DETAIL ITEM"
+                              Wrap: =false
+                        - btnConsDtX:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Close details"
+                              AlignInContainer: =AlignInContainer.Center
+                              Appearance: =ButtonAppearance.Subtle
+                              Color: =RGBA(100, 112, 130, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =32
+                              Icon: ="Dismiss"
+                              Layout: =ButtonLayout.IconOnly
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =32
+                              OnSelect: |-
+                                =UpdateContext({locConsDetShow: false})
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              RadiusBottomLeft: =6
+                              RadiusBottomRight: =6
+                              RadiusTopLeft: =6
+                              RadiusTopRight: =6
+                              Size: =13
+                              Text: ="Close"
+                              Width: =32
+                  - conConsDtBody:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =24
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - imgConsDt:
+                            Control: Image
+                            Properties:
+                              AccessibleLabel: ="Photo " & locConsDet.dis_item_v2.name
+                              AlignInContainer: =AlignInContainer.Start
+                              Fill: =RGBA(241, 244, 250, 1)
+                              Height: =220
+                              Image: =locConsDet.dis_item_v2.Image
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =6
+                              PaddingLeft: =6
+                              PaddingRight: =6
+                              PaddingTop: =6
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
+                              Width: =220
+                        - conConsDtInfo:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =10
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                            Children:
+                              - txtConsDtName:
+                                  Control: ModernText
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =28
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =18
+                                    Text: =locConsDet.dis_item_v2.name
+                                    Wrap: =false
+                              - conConsDtBadges:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =24
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                  Children:
+                                    - bdgConsDtStock:
+                                        Control: Badge
+                                        Properties:
+                                          AccessibleLabel: ="Stock " & Text(locConsDet.qty) & If(locConsDet.qty < Coalesce(locConsDet.min_qty, locConsDet.dis_item_v2.min_qty), ", below minimum", "")
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Appearance: ='BadgeCanvas.Appearance'.Tint
+                                          Content: ="Stock " & Text(locConsDet.qty) & " " & Text(locConsDet.dis_item_v2.uom)
+                                          FontSize: =12
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =24
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          Shape: ='BadgeCanvas.Shape'.Rounded
+                                          ThemeColor: =If(locConsDet.qty < Coalesce(locConsDet.min_qty, locConsDet.dis_item_v2.min_qty), 'BadgeCanvas.ThemeColor'.Danger, 'BadgeCanvas.ThemeColor'.Success)
+                                          Width: =120
+                                    - bdgConsDtStatus:
+                                        Control: Badge
+                                        Properties:
+                                          AccessibleLabel: ="Status " & Text(locConsDet.dis_item_v2.status)
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Appearance: ='BadgeCanvas.Appearance'.Tint
+                                          Content: =Text(locConsDet.dis_item_v2.status)
+                                          FontSize: =12
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =24
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          Shape: ='BadgeCanvas.Shape'.Rounded
+                                          ThemeColor: =If(Text(locConsDet.dis_item_v2.status) = "Active", 'BadgeCanvas.ThemeColor'.Success, 'BadgeCanvas.ThemeColor'.Subtle)
+                                          Width: =96
+                              - txtConsDtDesc:
+                                  Control: ModernText
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =RGBA(100, 112, 130, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =40
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =12
+                                    Text: =Coalesce(locConsDet.dis_item_v2.description, "No description.")
+                              - conConsDtFields:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                  Children:
+                                    - txtConsDtLbl1:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Start
+                                          Color: =RGBA(100, 112, 130, 1)
+                                          Font: =Font.'Segoe UI'
+                                          Height: =120
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: ="BPN" & Char(10) & "SPN" & Char(10) & "Category" & Char(10) & "UOM" & Char(10) & "Min. stock"
+                                          Width: =72
+                                    - txtConsDtVal1:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Start
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FillPortions: =1
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =120
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: |-
+                                            =Coalesce(locConsDet.dis_item_v2.part_number, "-") & Char(10) &
+                                            Coalesce(locConsDet.dis_item_v2.client_number, "-") & Char(10) &
+                                            Coalesce(locConsDet.dis_item_v2.dis_category_item.name, "-") & Char(10) &
+                                            Coalesce(Text(locConsDet.dis_item_v2.uom), "-") & Char(10) &
+                                            Coalesce(Text(Coalesce(locConsDet.min_qty, locConsDet.dis_item_v2.min_qty)), "-") & If(IsBlank(locConsDet.min_qty) And !IsBlank(locConsDet.dis_item_v2.min_qty), " (item default)", "")
+                                    - txtConsDtLbl2:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Start
+                                          Color: =RGBA(100, 112, 130, 1)
+                                          Font: =Font.'Segoe UI'
+                                          Height: =120
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: ="Geounit" & Char(10) & "Location" & Char(10) & "Area" & Char(10) & "Stock" & Char(10) & "Updated"
+                                          Width: =80
+                                    - txtConsDtVal2:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Start
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FillPortions: =1
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =120
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: |-
+                                            =Coalesce(Coalesce(locConsDet.dis_area.location, locConsDet.dis_area.'elv_location (cr8a3_elv_location)').dis_geounit.elv_name_long, "-") & Char(10) &
+                                            Coalesce(Coalesce(locConsDet.dis_area.location, locConsDet.dis_area.'elv_location (cr8a3_elv_location)').Name, "-") & Char(10) &
+                                            Coalesce(locConsDet.dis_area.Name, "-") & Char(10) &
+                                            Text(locConsDet.qty) & " " & Text(locConsDet.dis_item_v2.uom) & Char(10) &
+                                            Text(locConsDet.'Modified On', "dd mmm yyyy hh:mm")
+                              - conConsDtMin:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =36
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                  Children:
+                                    - txtConsDtMinLbl:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Color: =RGBA(100, 112, 130, 1)
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =20
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: ="Min. stock in this area"
+                                          Width: =150
+                                          Wrap: =false
+                                    - inpConsDtMin:
+                                        Control: ModernTextInput
+                                        Properties:
+                                          AccessibleLabel: ="Minimum stock in " & locConsDet.dis_area.Name
+                                          Align: =Align.Center
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Appearance: =Appearance.Outline
+                                          Default: =If(IsBlank(locConsDet.min_qty), "", Text(locConsDet.min_qty))
+                                          Font: =Font.'Segoe UI'
+                                          Height: =36
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          Placeholder: =Coalesce(Text(locConsDet.dis_item_v2.min_qty), "0")
+                                          RadiusBottomLeft: =8
+                                          RadiusBottomRight: =8
+                                          RadiusTopLeft: =8
+                                          RadiusTopRight: =8
+                                          Size: =13
+                                          ValidationState: =If(!IsBlank(Self.Text) And (IsError(Value(Self.Text)) Or Value(Self.Text) < 0), ValidationState.Error, ValidationState.None)
+                                          Width: =90
+                                    - btnConsDtMinSave:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Save minimum stock"
+                                          AlignInContainer: =AlignInContainer.Center
+                                          BasePaletteColor: =RGBA(0, 18, 107, 1)
+                                          DisplayMode: |-
+                                            =If(
+                                                inpConsDtMin.Text = If(IsBlank(locConsDet.min_qty), "", Text(locConsDet.min_qty)) Or
+                                                (!IsBlank(inpConsDtMin.Text) And (IsError(Value(inpConsDtMin.Text)) Or Value(inpConsDtMin.Text) < 0)),
+                                                DisplayMode.Disabled,
+                                                DisplayMode.Edit
+                                            )
+                                          Font: =Font.'Segoe UI'
+                                          Height: =36
+                                          Icon: ="Save"
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =96
+                                          OnSelect: |-
+                                            =// blank = no own minimum, the item's default min qty applies
+                                            Patch(dis_stocks, LookUp(dis_stocks, dis_stock = locConsDet.dis_stock), {min_qty: If(IsBlank(inpConsDtMin.Text), Blank(), Round(Value(inpConsDtMin.Text), 0))});
+                                            If(
+                                                IsEmpty(Errors(dis_stocks)),
+                                                UpdateContext({locConsDet: LookUp(dis_stocks, dis_stock = locConsDet.dis_stock)});
+                                                Notify("Minimum stock saved for " & locConsDet.dis_area.Name & ".", NotificationType.Success),
+                                                Notify("Failed to save minimum stock. " & First(Errors(dis_stocks)).Message, NotificationType.Error)
+                                            )
+                                          RadiusBottomLeft: =8
+                                          RadiusBottomRight: =8
+                                          RadiusTopLeft: =8
+                                          RadiusTopRight: =8
+                                          Size: =13
+                                          Text: ="Save min"
+                                          Width: =112
+                                    - txtConsDtMinHint:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Color: =RGBA(100, 112, 130, 1)
+                                          FillPortions: =1
+                                          Font: =Font.'Segoe UI'
+                                          Height: =20
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =11
+                                          Text: ="Empty = item default (" & Coalesce(Text(locConsDet.dis_item_v2.min_qty), "none") & ")"
+                                          Wrap: =false
+                              - conConsDtNote:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =36
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                  Children:
+                                    - txtConsDtNoteLbl:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Color: =RGBA(100, 112, 130, 1)
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =20
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: ="Note (other racks)"
+                                          Width: =150
+                                          Wrap: =false
+                                    - inpConsDtNote:
+                                        Control: ModernTextInput
+                                        Properties:
+                                          AccessibleLabel: ="Note for this item in " & locConsDet.dis_area.Name
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Appearance: =Appearance.Outline
+                                          Default: =locConsDet.note
+                                          FillPortions: =1
+                                          Font: =Font.'Segoe UI'
+                                          Height: =36
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          Placeholder: ="e.g. 2 more in Cartridge Filter 2"
+                                          RadiusBottomLeft: =8
+                                          RadiusBottomRight: =8
+                                          RadiusTopLeft: =8
+                                          RadiusTopRight: =8
+                                          Size: =13
+                                    - btnConsDtNoteSave:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Save note"
+                                          AlignInContainer: =AlignInContainer.Center
+                                          BasePaletteColor: =RGBA(0, 18, 107, 1)
+                                          DisplayMode: =If(Trim(inpConsDtNote.Text) = Coalesce(locConsDet.note, ""), DisplayMode.Disabled, DisplayMode.Edit)
+                                          Font: =Font.'Segoe UI'
+                                          Height: =36
+                                          Icon: ="Save"
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =96
+                                          OnSelect: |-
+                                            =Patch(dis_stocks, LookUp(dis_stocks, dis_stock = locConsDet.dis_stock), {note: If(IsBlank(Trim(inpConsDtNote.Text)), Blank(), Trim(inpConsDtNote.Text))});
+                                            If(
+                                                IsEmpty(Errors(dis_stocks)),
+                                                UpdateContext({locConsDet: LookUp(dis_stocks, dis_stock = locConsDet.dis_stock)});
+                                                Notify("Note saved for " & locConsDet.dis_area.Name & ".", NotificationType.Success),
+                                                Notify("Failed to save note. " & First(Errors(dis_stocks)).Message, NotificationType.Error)
+                                            )
+                                          RadiusBottomLeft: =8
+                                          RadiusBottomRight: =8
+                                          RadiusTopLeft: =8
+                                          RadiusTopRight: =8
+                                          Size: =13
+                                          Text: ="Save note"
+                                          Width: =112
+                  - conConsDtFoot:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =36
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - txtConsDtRackLbl:
+                            Control: ModernText
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              Color: =RGBA(100, 112, 130, 1)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =20
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =13
+                              Text: |-
+                                =If(IsEmpty(Filter(dis_racks, area.dis_area = locConsDet.dis_area.dis_area)), "Rack: no rack in this area yet", "Rack: " & Coalesce(locConsDet.rack.Name, "not set"))
+                              Wrap: =false
+                        - ddConsDtRack:
+                            Control: ModernDropdown
+                            Properties:
+                              AccessibleLabel: ="Rack for this stock"
+                              AlignInContainer: =AlignInContainer.Center
+                              Appearance: =Appearance.Outline
+                              Default: =LookUp(dis_racks, dis_rack = locConsDet.rack.dis_rack)
+                              Font: =Font.'Segoe UI'
+                              Height: =36
+                              ItemDisplayText: =ThisItem.Name
+                              Items: =Sort(Filter(dis_racks, area.dis_area = locConsDet.dis_area.dis_area), Name)
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              RadiusBottomLeft: =8
+                              RadiusBottomRight: =8
+                              RadiusTopLeft: =8
+                              RadiusTopRight: =8
+                              Size: =13
+                              Width: =200
+                        - btnConsDtRackSave:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Save rack"
+                              AlignInContainer: =AlignInContainer.Center
+                              BasePaletteColor: =RGBA(0, 18, 107, 1)
+                              DisplayMode: =If(IsBlank(ddConsDtRack.Selected) Or ddConsDtRack.Selected.dis_rack = locConsDet.rack.dis_rack, DisplayMode.Disabled, DisplayMode.Edit)
+                              Font: =Font.'Segoe UI'
+                              Height: =36
+                              Icon: ="Save"
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =96
+                              OnSelect: |-
+                                =Patch(dis_stocks, LookUp(dis_stocks, dis_stock = locConsDet.dis_stock), {rack: ddConsDtRack.Selected});
+                                If(
+                                    IsEmpty(Errors(dis_stocks)),
+                                    UpdateContext({locConsDet: LookUp(dis_stocks, dis_stock = locConsDet.dis_stock)});
+                                    Notify("Rack saved.", NotificationType.Success),
+                                    Notify("Failed to save rack. " & First(Errors(dis_stocks)).Message, NotificationType.Error)
+                                )
+                              RadiusBottomLeft: =8
+                              RadiusBottomRight: =8
+                              RadiusTopLeft: =8
+                              RadiusTopRight: =8
+                              Size: =13
+                              Text: ="Save rack"
+                              Width: =112
+                        - btnConsDtRackClear:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Remove rack"
+                              AlignInContainer: =AlignInContainer.Center
+                              Appearance: =ButtonAppearance.Subtle
+                              Color: =RGBA(196, 43, 28, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =36
+                              Icon: ="Delete"
+                              Layout: =ButtonLayout.IconOnly
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =36
+                              OnSelect: |-
+                                =Patch(dis_stocks, LookUp(dis_stocks, dis_stock = locConsDet.dis_stock), {rack: Blank()});
+                                If(
+                                    IsEmpty(Errors(dis_stocks)),
+                                    UpdateContext({locConsDet: LookUp(dis_stocks, dis_stock = locConsDet.dis_stock)});
+                                    Reset(ddConsDtRack);
+                                    Notify("Rack removed.", NotificationType.Success),
+                                    Notify("Failed to remove rack. " & First(Errors(dis_stocks)).Message, NotificationType.Error)
+                                )
+                              RadiusBottomLeft: =8
+                              RadiusBottomRight: =8
+                              RadiusTopLeft: =8
+                              RadiusTopRight: =8
+                              Size: =13
+                              Text: ="Remove rack"
+                              Visible: =!IsBlank(locConsDet.rack)
+                              Width: =36
+                        - btnConsDtActive:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: =If(locConsDet.inactive = true, "Activate in this area", "Set non-active in this area")
+                              AlignInContainer: =AlignInContainer.Center
+                              Appearance: =ButtonAppearance.Secondary
+                              Color: =If(locConsDet.inactive = true, RGBA(16, 124, 16, 1), RGBA(196, 43, 28, 1))
+                              Font: =Font.'Segoe UI'
+                              Height: =36
+                              Icon: =If(locConsDet.inactive = true, "Eye", "EyeOff")
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =150
+                              OnSelect: |-
+                                =With(
+                                    {off: !(locConsDet.inactive = true)},
+                                    Patch(dis_stocks, LookUp(dis_stocks, dis_stock = locConsDet.dis_stock), {inactive: off});
+                                    If(
+                                        IsEmpty(Errors(dis_stocks)),
+                                        UpdateContext({locConsDet: LookUp(dis_stocks, dis_stock = locConsDet.dis_stock)});
+                                        Notify(If(off, "Hidden in " & locConsDet.dis_area.Name & " (Consume, Receive, Transfer).", "Active again in " & locConsDet.dis_area.Name & "."), NotificationType.Success),
+                                        Notify("Failed to update stock. " & First(Errors(dis_stocks)).Message, NotificationType.Error)
+                                    )
+                                )
+                              RadiusBottomLeft: =8
+                              RadiusBottomRight: =8
+                              RadiusTopLeft: =8
+                              RadiusTopRight: =8
+                              Size: =13
+                              Text: =If(locConsDet.inactive = true, "Activate in area", "Non-active in area")
+                              Width: =160
+                        - btnConsDtClose:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Close"
+                              AlignInContainer: =AlignInContainer.Center
+                              Appearance: =ButtonAppearance.Secondary
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =36
+                              Icon: ="Dismiss"
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =96
+                              OnSelect: |-
+                                =UpdateContext({locConsDetShow: false})
+                              RadiusBottomLeft: =8
+                              RadiusBottomRight: =8
+                              RadiusTopLeft: =8
+                              RadiusTopRight: =8
+                              Size: =13
+                              Text: ="Close"
+                              Width: =96

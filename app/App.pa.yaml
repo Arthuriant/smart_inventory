@@ -70,22 +70,10 @@ App:
               Group: "Transaction"
           },
           {
-              TextValue: "Stock",
-              AdminOnly: false,
-              Icon: "Search",
-              NavigateScreen: scr_find_item
-          },
-          {
               TextValue: "Item",
               AdminOnly: true,
               Icon: "Folder",
               NavigateScreen: scr_item
-          },
-          {
-              TextValue: "Geounit & Location",
-              AdminOnly: true,
-              Icon: "Globe",
-              NavigateScreen: scr_geoloc
           },
           {
               TextValue: "History",
@@ -105,6 +93,13 @@ App:
               AdminOnly: true,
               Icon: "AppsList",
               NavigateScreen: scr_category,
+              Group: "Setting"
+          },
+          {
+              TextValue: "Geounit & Location",
+              AdminOnly: true,
+              Icon: "Globe",
+              NavigateScreen: scr_geoloc,
               Group: "Setting"
           },
           {

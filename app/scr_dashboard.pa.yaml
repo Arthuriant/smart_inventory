@@ -462,26 +462,6 @@ Screens:
                                     Size: =13
                                     Text: ="Consume Items"
                                     Width: =172
-                              - btnDashFind:
-                                  Control: ModernButton
-                                  Properties:
-                                    AccessibleLabel: ="Stock"
-                                    AlignInContainer: =AlignInContainer.Center
-                                    Appearance: =ButtonAppearance.Secondary
-                                    Color: =RGBA(31, 41, 55, 1)
-                                    Font: =Font.'Segoe UI'
-                                    Height: =36
-                                    Icon: ="Search"
-                                    LayoutMinHeight: =0
-                                    LayoutMinWidth: =136
-                                    OnSelect: =Navigate(scr_find_item)
-                                    RadiusBottomLeft: =8
-                                    RadiusBottomRight: =8
-                                    RadiusTopLeft: =8
-                                    RadiusTopRight: =8
-                                    Size: =13
-                                    Text: ="Stock"
-                                    Width: =136
                               - btnDashHistory:
                                   Control: ModernButton
                                   Properties:
