@@ -442,28 +442,6 @@ Screens:
                               RadiusTopLeft: =0
                               RadiusTopRight: =0
                             Children:
-                              - btnDashNewTrx:
-                                  Control: ModernButton
-                                  Properties:
-                                    AccessibleLabel: ="New Transaction"
-                                    AlignInContainer: =AlignInContainer.Center
-                                    BasePaletteColor: =RGBA(0, 18, 107, 1)
-                                    Font: =Font.'Segoe UI'
-                                    Height: =36
-                                    Icon: ="Add"
-                                    LayoutMinHeight: =0
-                                    LayoutMinWidth: =168
-                                    OnSelect: |-
-                                      =Clear(colTempDetails);
-                                      NewForm(frmTrxF);
-                                      Navigate(scr_frm_Transaction)
-                                    RadiusBottomLeft: =8
-                                    RadiusBottomRight: =8
-                                    RadiusTopLeft: =8
-                                    RadiusTopRight: =8
-                                    Size: =13
-                                    Text: ="New Transaction"
-                                    Width: =168
                               - btnDashConsume:
                                   Control: ModernButton
                                   Properties:
@@ -639,7 +617,7 @@ Screens:
                                                 Layout: =ButtonLayout.IconAfter
                                                 LayoutMinHeight: =0
                                                 LayoutMinWidth: =104
-                                                OnSelect: =Navigate(scr_Transaction)
+                                                OnSelect: =Navigate(scr_History)
                                                 RadiusBottomLeft: =8
                                                 RadiusBottomRight: =8
                                                 RadiusTopLeft: =8

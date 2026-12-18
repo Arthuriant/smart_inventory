@@ -544,7 +544,6 @@ Screens:
                                     LayoutMinWidth: =120
                                     OnSelect: |-
                                       =ResetForm(frmAreaF);
-                                      Clear(colTempDetails);
                                       Back()
                                     RadiusBottomLeft: =8
                                     RadiusBottomRight: =8

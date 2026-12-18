@@ -34,8 +34,8 @@ Read `C:\Project\Powerapps\app\canvas-app-shared.md` first (palette names, Shell
 
 2. `conDashQuick` - AutoLayout Horizontal, Height 40, LayoutGap 12, LayoutAlignItems Center, transparent. Buttons
    (Height 36, FillPortions 0, Width = LayoutMinWidth):
-   - `btnDashNewTrx` Primary, Icon "Add", Text "Transaksi Baru", W 168,
-     `OnSelect: =Clear(colTempDetails); NewForm(Form5); Navigate(scr_frm_Transaction)` (use `|-`).
+   - (2026-12-18) `btnDashNewTrx` "New Transaction" dihapus bersama form lama scr_frm_Transaction; transaksi baru
+     lewat Consume / Receive / Transfer.
    - `btnDashConsume` Secondary, Icon "Cart", Text "Consume Barang", W 172, `OnSelect: =Navigate(scr_consume)`.
    - `btnDashFind` Secondary, Icon "Search", Text "Cari Item", W 136, `OnSelect: =Navigate(scr_find_item)`.
    - `btnDashHistory` Secondary, Icon "History", Text "Riwayat", W 120, `OnSelect: =Navigate(scr_History)`.
@@ -46,7 +46,7 @@ Read `C:\Project\Powerapps\app\canvas-app-shared.md` first (palette names, Shell
      - `conDashRecentHead` Horizontal Height 28, LayoutAlignItems Center, LayoutJustifyContent SpaceBetween:
        `txtDashRecentTitle` "Transaksi Terbaru" (card title, FillPortions 1) and `btnDashSeeAll`
        (`Appearance: =ButtonAppearance.Subtle`, `Color: =clrAccent`, Text "Lihat semua", Icon "ArrowRight",
-       `Layout: =ButtonLayout.IconAfter`, W 132, Height 28, `OnSelect: =Navigate(scr_Transaction)`).
+       `Layout: =ButtonLayout.IconAfter`, W 132, Height 28, `OnSelect: =Navigate(scr_History)`; sejak 2026-12-18 ke History karena scr_Transaction dihapus).
      - `conDashRecentCols` table header (pattern), cells: "NOMOR" FP 2, "TANGGAL" W 88, "TIPE" W 88, "AREA" FP 2.
      - `galDashRecent` Gallery Vertical, Height 248, TemplateSize 48, TemplatePadding 1, Fill clrBorder,
        `Items: =FirstN(Sort(dis_trx_headers, 'Created On', SortOrder.Descending), 10)`,
@@ -105,13 +105,13 @@ Read `C:\Project\Powerapps\app\canvas-app-shared.md` first (palette names, Shell
 | --- | --- | --- | --- | --- | --- |
 | SCN-DASH-KPI | 12 items; S1 qty 2 / min 5; S2 qty 10 / min 5; 3 headers today | open | 12 / 1 / 3; low list S1 only; recent newest first | KPI values, galleries | S2 excluded |
 | SCN-DASH-EMPTY | no headers, no low stock | open | values "0"; both empty texts visible | txtDashRecentEmpty, txtDashLowEmpty | N/A |
-| SCN-DASH-OPEN-TRX | colTempDetails has stale lines | Transaksi Baru | cart empty, Form5 New | scr_frm_Transaction Gallery7 | Lihat semua -> scr_Transaction |
+| SCN-DASH-OPEN-TRX | - | View all | History opens | scr_History | no New Transaction button |
 
 ## Relevant Data Source Schemas
 
 dis_item_v2S (name, min_qty). dis_stocks (qty, dis_item_v2 -> dis_item_v2S, dis_area -> dis_areas.Name).
 dis_trx_headers (transaction_number, type option set `'type (dis_trx_headers)'`, area_form, area_to -> dis_areas,
-'Created On'). Form5 lives on scr_frm_Transaction; colTempDetails is the shared cart collection.
+'Created On').
 
 ## Required Variants
 

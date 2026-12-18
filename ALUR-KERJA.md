@@ -334,3 +334,14 @@ Format: `- [tanggal] file yang diubah | ringkasan | status: belum compile / comp
   4 digit terakhir header terakhir bisa bentrok bila 2 user simpan bersamaan; PK detail Consume/Receive pakai
   RandBetween. flows/README.md masih menyebut environment TLM dan OneDrive ARianto2 (belum diperbarui). |
   status: tidak ada perubahan .pa.yaml | cek manual di Studio: -
+- [2026-12-18] app/scr_dashboard.pa.yaml, app/App.pa.yaml, app/Add_area.pa.yaml, app/scr_dashboard.screen-plan.md;
+  DIHAPUS app/scr_Transaction.pa.yaml, app/scr_frm_Transaction.pa.yaml (+ screen-plan) | Feedback diskusi dengan
+  Andika: form transaksi lama scr_frm_Transaction (satu form, pilih Type Receive/Consume/Transfer) sudah tidak
+  dipakai. Dihapus bersama daftar lama scr_Transaction (hanya dibuka dari Dashboard "View all"). Dashboard: tombol
+  btnDashNewTrx "New Transaction" dihapus, btnDashReqAll "View all" -> scr_History. Sisa referensi dibersihkan
+  (Set gblTrxNewType di App.OnStart, Clear(colTempDetails) di tombol Back Add_area). Menu sidebar Consume / Receive
+  / Transfer tidak berubah (screen sendiri). Ikut hilang: bug stok dobel saat Edit (hanya ada di form lama).
+  Feedback lain (menu master data terlihat oleh user): dicek, kode sudah menyembunyikannya untuk role selain
+  administrator (fxMenuItems AdminOnly); yang melihat memakai akun admin, jadi tidak ada perubahan. | status: belum
+  compile | cek manual di Studio: screen scr_Transaction & scr_frm_Transaction hilang dari Tree view, Dashboard
+  tanpa tombol New Transaction, "View all" membuka History, tidak ada error formula di App/Add_area; lalu File > Save.
