@@ -391,17 +391,29 @@ Screens:
                                                     // items made non-active in the picked area (dis_stocks.inactive)
                                                     off: ForAll(Filter(dis_stocks, dis_area.dis_area = ddRcvP2Ar.Selected.dis_area, inactive = true), dis_item_v2.dis_item_v2),
                                                     // the first word typed is searched on the server (Dataverse), so the whole catalog is reachable, not only the first 500 rows
-                                                    w1: First(Filter(Split(Trim(inpRcvP2Search.Text), " "), !IsBlank(Value))).Value,
+                                                    // "" when nothing is typed: contains(name, '') matches every item.
+                                                    // No IsBlank(...) Or ... in the server filter: Dataverse rejects it ("left side of Equal must be a property")
+                                                    w1: Coalesce(First(Filter(Split(Trim(inpRcvP2Search.Text), " "), !IsBlank(Value))).Value, ""),
                                                     cat: ddRcvP2Cat.Selected.dis_category_item
                                                 },
                                                 Filter(
-                                                    Sort(
-                                                        Filter(
-                                                            dis_item_v2S,
-                                                            IsBlank(cat) Or dis_category_item.dis_category_item = cat,
-                                                            IsBlank(w1) Or w1 in name Or w1 in part_number Or w1 in client_number
+                                                    If(
+                                                        IsBlank(cat),
+                                                        Sort(
+                                                            Filter(
+                                                                dis_item_v2S,
+                                                                w1 in name Or w1 in part_number Or w1 in client_number
+                                                            ),
+                                                            name
                                                         ),
-                                                        name
+                                                        Sort(
+                                                            Filter(
+                                                                dis_item_v2S,
+                                                                dis_category_item.dis_category_item = cat,
+                                                                w1 in name Or w1 in part_number Or w1 in client_number
+                                                            ),
+                                                            name
+                                                        )
                                                     ) As it,
                                                     // Dataverse rejects Not(x in table), so the non-active check runs locally on the server result
                                                     chkRcvP2NA.Checked Or IsBlank(LookUp(off, Value = it.dis_item_v2)),
