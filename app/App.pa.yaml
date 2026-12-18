@@ -47,36 +47,6 @@ App:
               NavigateScreen: scr_item
           },
           {
-              TextValue: "Geounit & Location",
-              AdminOnly: true,
-              Icon: "Globe",
-              NavigateScreen: scr_geoloc
-          },
-          {
-              TextValue: "Area",
-              AdminOnly: true,
-              Icon: "BuildingRetail",
-              NavigateScreen: Area
-          },
-          {
-              TextValue: "PIC",
-              AdminOnly: true,
-              Icon: "Mail",
-              NavigateScreen: scr_pic
-          },
-          {
-              TextValue: "Rack",
-              AdminOnly: true,
-              Icon: "Library",
-              NavigateScreen: scr_rack
-          },
-          {
-              TextValue: "User",
-              AdminOnly: true,
-              Icon: "Person",
-              NavigateScreen: scr_user
-          },
-          {
               TextValue: "Transaction",
               AdminOnly: false,
               Icon: "Cart",
@@ -116,6 +86,36 @@ App:
               AdminOnly: false,
               Icon: "Search",
               NavigateScreen: scr_find_item
+          },
+          {
+              TextValue: "Geounit & Location",
+              AdminOnly: true,
+              Icon: "Globe",
+              NavigateScreen: scr_geoloc
+          },
+          {
+              TextValue: "Area",
+              AdminOnly: true,
+              Icon: "BuildingRetail",
+              NavigateScreen: Area
+          },
+          {
+              TextValue: "PIC",
+              AdminOnly: true,
+              Icon: "Mail",
+              NavigateScreen: scr_pic
+          },
+          {
+              TextValue: "Rack",
+              AdminOnly: true,
+              Icon: "Library",
+              NavigateScreen: scr_rack
+          },
+          {
+              TextValue: "User",
+              AdminOnly: true,
+              Icon: "Person",
+              NavigateScreen: scr_user
           },
           {
               TextValue: "History",

@@ -671,8 +671,11 @@ Screens:
                                                 Layout: =ButtonLayout.IconOnly
                                                 OnSelect: |-
                                                   =Set(gblRcvEdit, ThisItem);
+                                                  Clear(colRcvEDel);
                                                   With(
                                                       {aid: ThisItem.area_to.dis_area},
+                                                      // the area's stock is read once (was one Dataverse call per line, slow on big receives)
+                                                      ClearCollect(colRcvEStk, Filter(dis_stocks, dis_area.dis_area = aid));
                                                       ClearCollect(
                                                           colRcvEdit,
                                                           ForAll(
@@ -684,7 +687,7 @@ Screens:
                                                                       Item: d.item,
                                                                       OldQty: d.qty,
                                                                       Qty: d.qty,
-                                                                      Rack: LookUp(dis_stocks, dis_item_v2.dis_item_v2 = iid And dis_area.dis_area = aid).rack
+                                                                      Rack: LookUp(colRcvEStk, dis_item_v2.dis_item_v2 = iid).rack
                                                                   }
                                                               )
                                                           )

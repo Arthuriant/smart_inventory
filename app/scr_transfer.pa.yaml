@@ -683,6 +683,8 @@ Screens:
                                                   // the cart starts with what this transfer moved; Max = stock left in From + what this transfer took out
                                                   With(
                                                       {fid: ThisItem.area_form.dis_area, tid: ThisItem.area_to.dis_area},
+                                                      // stock of both areas read once (was two Dataverse calls per line)
+                                                      ClearCollect(colTfrStk, Filter(dis_stocks, dis_area.dis_area = fid Or dis_area.dis_area = tid));
                                                       ClearCollect(
                                                           colTfrCart,
                                                           ForAll(
@@ -690,8 +692,8 @@ Screens:
                                                               {
                                                                   Item: o.Item,
                                                                   Qty: o.Qty,
-                                                                  Rack: LookUp(dis_stocks, dis_item_v2.dis_item_v2 = o.iid And dis_area.dis_area = tid).rack,
-                                                                  Max: Coalesce(LookUp(dis_stocks, dis_item_v2.dis_item_v2 = o.iid And dis_area.dis_area = fid).qty, 0) + o.Qty,
+                                                                  Rack: LookUp(colTfrStk, dis_item_v2.dis_item_v2 = o.iid And dis_area.dis_area = tid).rack,
+                                                                  Max: Coalesce(LookUp(colTfrStk, dis_item_v2.dis_item_v2 = o.iid And dis_area.dis_area = fid).qty, 0) + o.Qty,
                                                                   FromId: fid,
                                                                   ToId: tid
                                                               }
