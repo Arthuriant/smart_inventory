@@ -335,8 +335,8 @@ Screens:
                                                 PaddingRight: =0
                                                 PaddingTop: =0
                                                 Size: =11
-                                                Text: ="STOCK NOW"
-                                                Width: =80
+                                                Text: ="STOCK"
+                                                Width: =56
                                                 Wrap: =false
                                           - txtRcvP2HAdd:
                                               Control: ModernText
@@ -354,7 +354,7 @@ Screens:
                                                 PaddingTop: =0
                                                 Size: =11
                                                 Text: =""
-                                                Width: =72
+                                                Width: =84
                                                 Wrap: =false
                                     - galRcvP2Pick:
                                         Control: Gallery
@@ -405,7 +405,7 @@ Screens:
                                                 Size: =12
                                                 Text: =If(Len(ThisItem.name) > 30, Left(ThisItem.name, 30) & "…", ThisItem.name)
                                                 VerticalAlign: =VerticalAlign.Middle
-                                                Width: =Parent.TemplateWidth - 12 - 72 - 8 - 80 - 8 - 12
+                                                Width: =Parent.TemplateWidth - 20 - 72 - 12 - 56 - 8 - 12
                                                 Wrap: =false
                                                 X: =12
                                                 Y: =10
@@ -421,7 +421,7 @@ Screens:
                                                 PaddingTop: =0
                                                 Size: =11
                                                 Text: ="BPN " & Coalesce(ThisItem.part_number, "-") & "  ·  SPN " & Coalesce(ThisItem.client_number, "-")
-                                                Width: =Parent.TemplateWidth - 12 - 72 - 8 - 80 - 8 - 12
+                                                Width: =Parent.TemplateWidth - 20 - 72 - 12 - 56 - 8 - 12
                                                 Wrap: =false
                                                 X: =12
                                                 Y: =32
@@ -446,9 +446,9 @@ Screens:
                                                       )
                                                   )
                                                 VerticalAlign: =VerticalAlign.Middle
-                                                Width: =80
+                                                Width: =56
                                                 Wrap: =true
-                                                X: =Parent.TemplateWidth - 12 - 72 - 8 - 80
+                                                X: =Parent.TemplateWidth - 20 - 72 - 12 - 56
                                                 Y: =(Parent.TemplateHeight - Self.Height) / 2
                                           - btnRcvP2PAdd:
                                               Control: ModernButton
@@ -475,7 +475,7 @@ Screens:
                                                 Size: =12
                                                 Text: =If(IsBlank(LookUp(colRcvCart, Item.dis_item_v2 = ThisItem.dis_item_v2)), "Add", "Added")
                                                 Width: =72
-                                                X: =Parent.TemplateWidth - 12 - 72
+                                                X: =Parent.TemplateWidth - 20 - 72
                                                 Y: =(Parent.TemplateHeight - Self.Height) / 2
                                     - txtRcvP2LFoot:
                                         Control: ModernText
