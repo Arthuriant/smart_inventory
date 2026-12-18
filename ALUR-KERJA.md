@@ -5,6 +5,11 @@ Mulai 2026-10-06 semua pekerjaan dilakukan di **TERMINAL** (Claude Code di lapto
 membaca kode, menganalisis, mengedit `.pa.yaml`, compile, sampai commit dan push. Pembagian WEB/TERMINAL yang lama
 tidak berlaku lagi.
 
+**Sejak 2026-12-15 app yang dikembangkan ada di environment `ING | Well Construction | NEW`** (lihat Persiapan).
+Folder kerja di laptop: `C:\Project\digital-inventory`. Salinan "Digital Inventory System V1" di environment lama
+`ING | Well Construction - TLM` (c2194d0b, app 87f60c80) terakhir diubah 2026-11-01 dan sudah tertinggal: jangan
+di-sync atau di-compile ke sana lagi.
+
 ---
 
 ## Prompt (salin, ganti bagian dalam kurung)
@@ -22,8 +27,11 @@ Kalau tidak ada perubahan file dan hanya mau bertanya/cek sesuatu di Studio, cuk
 
 ### Persiapan
 1. Studio terbuka dalam mode edit di SATU tab (URL di bawah). `git pull`.
-2. Connect: environment `c2194d0b-89b3-ed3b-b65a-1db58a779659`, app `87f60c80-e3c1-45bf-ba27-93eb0c079759`,
-   login `ARianto2@slb.com`.
+2. Connect: environment `fa3a4b84-292e-e48c-b37e-0e1cb5b20449` (`ING | Well Construction | NEW`,
+   https://org2356baf8.crm4.dynamics.com/), app `8bcd126e-c98a-409e-a6f9-d0d47c8a099e`, login akun SLB yang punya
+   hak edit app ini. App tidak solution-aware (tidak ada di tabel canvasapp), jadi untuk `pac` pakai namanya:
+   `pac canvas download --name "Digital Inventory System V1"`. Solution terkait di environment yang sama:
+   `DigitalInventorySystem` (tabel elv_*) dan `SmartInventoryFlows` (2 flow Bulk Import).
 3. Sebelum mengedit: `sync_canvas` ke folder sementara baru (mis. scratchpad `studio`, JANGAN ke app/) dan bandingkan
    dengan app/ (`diff -r --strip-trailing-cr`). Kalau user mengubah sesuatu manual di Studio, salin dulu file itu ke
    app/ supaya tidak tertimpa.
@@ -57,7 +65,7 @@ Kalau tidak ada perubahan file dan hanya mau bertanya/cek sesuatu di Studio, cuk
 - Tambah satu entri di Log, commit, push ke main. Jawab singkat.
 
 URL Studio (mode edit):
-https://make.powerapps.com/e/c2194d0b-89b3-ed3b-b65a-1db58a779659/canvas/?action=edit&app-id=%2Fproviders%2FMicrosoft.PowerApps%2Fapps%2F87f60c80-e3c1-45bf-ba27-93eb0c079759
+https://make.powerapps.com/e/fa3a4b84-292e-e48c-b37e-0e1cb5b20449/canvas/?action=edit&app-id=%2Fproviders%2FMicrosoft.PowerApps%2Fapps%2F8bcd126e-c98a-409e-a6f9-d0d47c8a099e
 
 ---
 
@@ -307,3 +315,22 @@ Format: `- [tanggal] file yang diubah | ringkasan | status: belum compile / comp
   normal (badge kecil Stock/Rack, tombol -/+ tidak menutupi teks), Requirement terisi Workshop/TLM, donat menghitung item;
   bila tombol + ungu / dropdown kosong = gejala "binding" (ketik ulang BasePaletteColor / hapus "Depends on"); File > Save.
 - [2026-11-01, TERMINAL] app/scr_frm_receive.pa.yaml, app/scr_consume.pa.yaml | New Receive: kolom ITEM lebih lebar (FillPortions 3->5, nama wrap 2 baris), IN THIS AREA 170->120 (wrap), QTY 96->80, RACK 180->130 (header ikut). Consume: dropdown Category 200->150 dan Rack 220->150 supaya search lebih lebar. Search Consume & New Receive: cari di bagian mana pun nama / BPN / SPN, semua kata yang diketik harus ada (urutan bebas, tidak lagi StartsWith); filter area/rak/kategori/RBAC tetap delegasi ke server, pencarian teks lokal atas hasilnya (peringatan delegasi galCons/galRcvF wajar; batas = Data row limit app). | status: compile OK (hanya peringatan delegasi) | cek manual di Studio: nama item panjang terlihat 2 baris di New Receive, kolom tidak terpotong, search mis. "glove" / "nitrile L" menemukan item, File > Save.
+- [2026-12-15] ALUR-KERJA.md | Pindah ke environment NEW (fa3a4b84, app 8bcd126e); Persiapan dan URL Studio
+  diganti, environment TLM tidak dipakai lagi. Source app di NEW diekspor (`pac canvas download` + unpack) dan
+  dibandingkan dengan app/: logika semua screen identik (beda hanya properti default dan versi control). Perubahan
+  yang sudah ada di kode tetapi belum tercatat di Log ini (tanggal persis tidak diketahui, antara 2026-11-01 dan
+  2026-12-03):
+  (1) screen baru scr_bulk "Bulk Import" (admin, grup Transaction): Template Excel lewat flow Bulk Import Template,
+  Upload Excel lewat flow Bulk Import Read Excel, Check per baris, Import = item baru + 1 header Receive per area +
+  detail + stok, dengan rollback bila satu langkah gagal (detail di flows/README.md);
+  (2) akses area mengikuti Sub Business Line user: nfMyAreas = semua dis_areas dengan elv_dis_subblid = Sub Business
+  Line user (bukan lagi relasi N:N user-area); Business Line dikelola di screen Area (galAreaLBl);
+  (3) Non-active per area: kolom dis_stocks.inactive (bukan lagi status item), diatur dari Consume (stok 0) dan
+  Find Item > Detail; Find Item Detail juga bisa mengubah min qty, note, dan rack per stok;
+  (4) nama item harus unik (btnItmFSave menolak nama yang sudah ada; nama = identitas item di Bulk Import);
+  (5) Consume: filter Category / Area / Rack (dropdown Geounit/Location dihapus); 1 header Consume per area asal.
+  Masalah terbuka (belum diperbaiki, logika stok): Edit transaksi lewat scr_frm_Transaction menerapkan ulang efek
+  stok tanpa membatalkan yang lama (stok dobel); Delete transaksi tidak mengembalikan stok; nomor transaksi dari
+  4 digit terakhir header terakhir bisa bentrok bila 2 user simpan bersamaan; PK detail Consume/Receive pakai
+  RandBetween. flows/README.md masih menyebut environment TLM dan OneDrive ARianto2 (belum diperbarui). |
+  status: tidak ada perubahan .pa.yaml | cek manual di Studio: -
