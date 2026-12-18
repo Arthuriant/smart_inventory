@@ -70,6 +70,12 @@ App:
               Group: "Transaction"
           },
           {
+              TextValue: "Find Store Item",
+              AdminOnly: false,
+              Icon: "Search",
+              NavigateScreen: scr_storeitem
+          },
+          {
               TextValue: "Item",
               AdminOnly: true,
               Icon: "Folder",
