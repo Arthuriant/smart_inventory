@@ -29,7 +29,7 @@ Screens:
                   LayoutMinHeight: =0
                   LayoutMinWidth: =224
                   Width: =224
-                  activemenu: ="Find Item"
+                  activemenu: ="Stock"
             - conFindMain:
                 Control: GroupContainer
                 Variant: AutoLayout
@@ -49,12 +49,13 @@ Screens:
                       Control: CanvasComponent
                       ComponentName: TopBar
                       Properties:
-                        ActiveMenu: ="Find Item"
+                        ActiveMenu: ="Stock"
                         AlignInContainer: =AlignInContainer.Stretch
                         Height: =64
                         LayoutMinHeight: =64
                         LayoutMinWidth: =0
-                        Subtitle: ="Find item stock by location"
+                        Subtitle: |-
+                          ="Stock per area: min. stock, rack, note, active / non-active"
                         Width: =912
                   - conFindBody:
                       Control: GroupContainer
@@ -507,18 +508,44 @@ Screens:
                                           FillPortions: =0
                                           Height: =380
                                           Items: |-
-                                            =Filter(
-                                                dis_stocks,
-                                                // 1. Filter Kategori (Langsung 1 level)
-                                                IsBlank(ddFindCat.Selected) Or dis_item_v2.dis_category_item.dis_category_item = ddFindCat.Selected.dis_category_item,
-                                                // 2. Filter Area (Hanya filter berdasarkan Area yang dipilih, abaikan Geo/Loc karena sudah tersaring di dropdown)
-                                                IsBlank(ddFindArea.Selected) Or dis_area.dis_area = ddFindArea.Selected.dis_area,
-                                                // 2b. RBAC: non-admin hanya melihat stok di area yang di-assign
-                                                dis_area.dis_area in nfMyAreaIds,
-                                                // 3. Pencarian Teks (Ganti 'in' dengan 'StartsWith' yang lebih ramah delegasi)
-                                                IsBlank(inpFindSearch.Text) Or
-                                                StartsWith(dis_item_v2.name, inpFindSearch.Text) Or
-                                                StartsWith(dis_item_v2.part_number, inpFindSearch.Text) Or StartsWith(dis_item_v2.client_number, inpFindSearch.Text)
+                                            =With(
+                                                {
+                                                    // the first word typed is searched on the server (Dataverse), so stock past the 500-row limit is found
+                                                    // & "" and not Coalesce(.., ""): "" matches every row, Blank matches nothing
+                                                    w1: First(Filter(Split(Trim(inpFindSearch.Text), " "), !IsBlank(Value))).Value & ""
+                                                },
+                                                Filter(
+                                                    If(
+                                                        w1 = "",
+                                                        Filter(
+                                                            dis_stocks,
+                                                            // 1. Filter Kategori (Langsung 1 level)
+                                                            IsBlank(ddFindCat.Selected) Or dis_item_v2.dis_category_item.dis_category_item = ddFindCat.Selected.dis_category_item,
+                                                            // 2. Filter Area
+                                                            IsBlank(ddFindArea.Selected) Or dis_area.dis_area = ddFindArea.Selected.dis_area,
+                                                            // 2b. RBAC: non-admin hanya melihat stok di area yang di-assign
+                                                            dis_area.dis_area in nfMyAreaIds
+                                                        ),
+                                                        // 3. kata pertama: cari item di server (nama / BPN / SPN), lalu stok item-item itu
+                                                        Filter(
+                                                            dis_stocks,
+                                                            // 1. Filter Kategori (Langsung 1 level)
+                                                            IsBlank(ddFindCat.Selected) Or dis_item_v2.dis_category_item.dis_category_item = ddFindCat.Selected.dis_category_item,
+                                                            // 2. Filter Area
+                                                            IsBlank(ddFindArea.Selected) Or dis_area.dis_area = ddFindArea.Selected.dis_area,
+                                                            // 2b. RBAC: non-admin hanya melihat stok di area yang di-assign
+                                                            dis_area.dis_area in nfMyAreaIds,
+                                                            dis_item_v2.dis_item_v2 in ForAll(Filter(dis_item_v2S, w1 in name Or w1 in part_number Or w1 in client_number), ThisRecord.dis_item_v2)
+                                                        )
+                                                    ) As st,
+                                                    // 4. kata lainnya: di bagian mana pun nama / BPN / SPN, urutan bebas (lokal atas hasil server)
+                                                    IsEmpty(
+                                                        Filter(
+                                                            Split(Trim(inpFindSearch.Text), " "),
+                                                            !IsBlank(Value) And !(Value in st.dis_item_v2.name & " " & st.dis_item_v2.part_number & " " & st.dis_item_v2.client_number)
+                                                        )
+                                                    )
+                                                )
                                             )
                                           LayoutMinHeight: =0
                                           LayoutMinWidth: =0
@@ -527,18 +554,44 @@ Screens:
                                           TemplatePadding: =1
                                           TemplateSize: =52
                                           Visible: |-
-                                            =!IsEmpty(Filter(
-                                                dis_stocks,
-                                                // 1. Filter Kategori (Langsung 1 level)
-                                                IsBlank(ddFindCat.Selected) Or dis_item_v2.dis_category_item.dis_category_item = ddFindCat.Selected.dis_category_item,
-                                                // 2. Filter Area (Hanya filter berdasarkan Area yang dipilih, abaikan Geo/Loc karena sudah tersaring di dropdown)
-                                                IsBlank(ddFindArea.Selected) Or dis_area.dis_area = ddFindArea.Selected.dis_area,
-                                                // 2b. RBAC: non-admin hanya melihat stok di area yang di-assign
-                                                dis_area.dis_area in nfMyAreaIds,
-                                                // 3. Pencarian Teks (Ganti 'in' dengan 'StartsWith' yang lebih ramah delegasi)
-                                                IsBlank(inpFindSearch.Text) Or
-                                                StartsWith(dis_item_v2.name, inpFindSearch.Text) Or
-                                                StartsWith(dis_item_v2.part_number, inpFindSearch.Text) Or StartsWith(dis_item_v2.client_number, inpFindSearch.Text)
+                                            =!IsEmpty(With(
+                                                {
+                                                    // the first word typed is searched on the server (Dataverse), so stock past the 500-row limit is found
+                                                    // & "" and not Coalesce(.., ""): "" matches every row, Blank matches nothing
+                                                    w1: First(Filter(Split(Trim(inpFindSearch.Text), " "), !IsBlank(Value))).Value & ""
+                                                },
+                                                Filter(
+                                                    If(
+                                                        w1 = "",
+                                                        Filter(
+                                                            dis_stocks,
+                                                            // 1. Filter Kategori (Langsung 1 level)
+                                                            IsBlank(ddFindCat.Selected) Or dis_item_v2.dis_category_item.dis_category_item = ddFindCat.Selected.dis_category_item,
+                                                            // 2. Filter Area
+                                                            IsBlank(ddFindArea.Selected) Or dis_area.dis_area = ddFindArea.Selected.dis_area,
+                                                            // 2b. RBAC: non-admin hanya melihat stok di area yang di-assign
+                                                            dis_area.dis_area in nfMyAreaIds
+                                                        ),
+                                                        // 3. kata pertama: cari item di server (nama / BPN / SPN), lalu stok item-item itu
+                                                        Filter(
+                                                            dis_stocks,
+                                                            // 1. Filter Kategori (Langsung 1 level)
+                                                            IsBlank(ddFindCat.Selected) Or dis_item_v2.dis_category_item.dis_category_item = ddFindCat.Selected.dis_category_item,
+                                                            // 2. Filter Area
+                                                            IsBlank(ddFindArea.Selected) Or dis_area.dis_area = ddFindArea.Selected.dis_area,
+                                                            // 2b. RBAC: non-admin hanya melihat stok di area yang di-assign
+                                                            dis_area.dis_area in nfMyAreaIds,
+                                                            dis_item_v2.dis_item_v2 in ForAll(Filter(dis_item_v2S, w1 in name Or w1 in part_number Or w1 in client_number), ThisRecord.dis_item_v2)
+                                                        )
+                                                    ) As st,
+                                                    // 4. kata lainnya: di bagian mana pun nama / BPN / SPN, urutan bebas (lokal atas hasil server)
+                                                    IsEmpty(
+                                                        Filter(
+                                                            Split(Trim(inpFindSearch.Text), " "),
+                                                            !IsBlank(Value) And !(Value in st.dis_item_v2.name & " " & st.dis_item_v2.part_number & " " & st.dis_item_v2.client_number)
+                                                        )
+                                                    )
+                                                )
                                             ))
                                         Children:
                                           - conFindRow:
@@ -692,7 +745,7 @@ Screens:
                                                       PaddingRight: =0
                                                       PaddingTop: =0
                                                       Size: =13
-                                                      Text: =Coalesce(ThisItem.rack.Name, "-") & If(IsBlank(ThisItem.note), "", " · " & ThisItem.note)
+                                                      Text: =If(ThisItem.inactive = true, "Non-active · ", "") & Coalesce(ThisItem.rack.Name, "-") & If(IsBlank(ThisItem.note), "", " · " & ThisItem.note)
                                                       Wrap: =false
                                                 - btnFindDetail:
                                                     Control: ModernButton
@@ -736,18 +789,44 @@ Screens:
                                           Size: =13
                                           Text: ="No stock matches the filter."
                                           Visible: |-
-                                            =IsEmpty(Filter(
-                                                dis_stocks,
-                                                // 1. Filter Kategori (Langsung 1 level)
-                                                IsBlank(ddFindCat.Selected) Or dis_item_v2.dis_category_item.dis_category_item = ddFindCat.Selected.dis_category_item,
-                                                // 2. Filter Area (Hanya filter berdasarkan Area yang dipilih, abaikan Geo/Loc karena sudah tersaring di dropdown)
-                                                IsBlank(ddFindArea.Selected) Or dis_area.dis_area = ddFindArea.Selected.dis_area,
-                                                // 2b. RBAC: non-admin hanya melihat stok di area yang di-assign
-                                                dis_area.dis_area in nfMyAreaIds,
-                                                // 3. Pencarian Teks (Ganti 'in' dengan 'StartsWith' yang lebih ramah delegasi)
-                                                IsBlank(inpFindSearch.Text) Or
-                                                StartsWith(dis_item_v2.name, inpFindSearch.Text) Or
-                                                StartsWith(dis_item_v2.part_number, inpFindSearch.Text) Or StartsWith(dis_item_v2.client_number, inpFindSearch.Text)
+                                            =IsEmpty(With(
+                                                {
+                                                    // the first word typed is searched on the server (Dataverse), so stock past the 500-row limit is found
+                                                    // & "" and not Coalesce(.., ""): "" matches every row, Blank matches nothing
+                                                    w1: First(Filter(Split(Trim(inpFindSearch.Text), " "), !IsBlank(Value))).Value & ""
+                                                },
+                                                Filter(
+                                                    If(
+                                                        w1 = "",
+                                                        Filter(
+                                                            dis_stocks,
+                                                            // 1. Filter Kategori (Langsung 1 level)
+                                                            IsBlank(ddFindCat.Selected) Or dis_item_v2.dis_category_item.dis_category_item = ddFindCat.Selected.dis_category_item,
+                                                            // 2. Filter Area
+                                                            IsBlank(ddFindArea.Selected) Or dis_area.dis_area = ddFindArea.Selected.dis_area,
+                                                            // 2b. RBAC: non-admin hanya melihat stok di area yang di-assign
+                                                            dis_area.dis_area in nfMyAreaIds
+                                                        ),
+                                                        // 3. kata pertama: cari item di server (nama / BPN / SPN), lalu stok item-item itu
+                                                        Filter(
+                                                            dis_stocks,
+                                                            // 1. Filter Kategori (Langsung 1 level)
+                                                            IsBlank(ddFindCat.Selected) Or dis_item_v2.dis_category_item.dis_category_item = ddFindCat.Selected.dis_category_item,
+                                                            // 2. Filter Area
+                                                            IsBlank(ddFindArea.Selected) Or dis_area.dis_area = ddFindArea.Selected.dis_area,
+                                                            // 2b. RBAC: non-admin hanya melihat stok di area yang di-assign
+                                                            dis_area.dis_area in nfMyAreaIds,
+                                                            dis_item_v2.dis_item_v2 in ForAll(Filter(dis_item_v2S, w1 in name Or w1 in part_number Or w1 in client_number), ThisRecord.dis_item_v2)
+                                                        )
+                                                    ) As st,
+                                                    // 4. kata lainnya: di bagian mana pun nama / BPN / SPN, urutan bebas (lokal atas hasil server)
+                                                    IsEmpty(
+                                                        Filter(
+                                                            Split(Trim(inpFindSearch.Text), " "),
+                                                            !IsBlank(Value) And !(Value in st.dis_item_v2.name & " " & st.dis_item_v2.part_number & " " & st.dis_item_v2.client_number)
+                                                        )
+                                                    )
+                                                )
                                             ))
                                           Wrap: =false
       - conFindDetOverlay:

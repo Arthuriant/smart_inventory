@@ -35,18 +35,6 @@ App:
               NavigateScreen: scr_dashboard
           },
           {
-              TextValue: "Category Item",
-              AdminOnly: true,
-              Icon: "AppsList",
-              NavigateScreen: scr_category
-          },
-          {
-              TextValue: "Item",
-              AdminOnly: true,
-              Icon: "Folder",
-              NavigateScreen: scr_item
-          },
-          {
               TextValue: "Transaction",
               AdminOnly: false,
               Icon: "Cart",
@@ -82,10 +70,16 @@ App:
               Group: "Transaction"
           },
           {
-              TextValue: "Find Item",
+              TextValue: "Stock",
               AdminOnly: false,
               Icon: "Search",
               NavigateScreen: scr_find_item
+          },
+          {
+              TextValue: "Item",
+              AdminOnly: true,
+              Icon: "Folder",
+              NavigateScreen: scr_item
           },
           {
               TextValue: "Geounit & Location",
@@ -94,34 +88,52 @@ App:
               NavigateScreen: scr_geoloc
           },
           {
+              TextValue: "History",
+              AdminOnly: false,
+              Icon: "History",
+              NavigateScreen: scr_History
+          },
+          {
+              TextValue: "Setting",
+              AdminOnly: true,
+              Icon: "Settings",
+              NavigateScreen: scr_category,
+              IsHeader: true
+          },
+          {
+              TextValue: "Category Item",
+              AdminOnly: true,
+              Icon: "AppsList",
+              NavigateScreen: scr_category,
+              Group: "Setting"
+          },
+          {
               TextValue: "Area",
               AdminOnly: true,
               Icon: "BuildingRetail",
-              NavigateScreen: Area
-          },
-          {
-              TextValue: "PIC",
-              AdminOnly: true,
-              Icon: "Mail",
-              NavigateScreen: scr_pic
+              NavigateScreen: Area,
+              Group: "Setting"
           },
           {
               TextValue: "Rack",
               AdminOnly: true,
               Icon: "Library",
-              NavigateScreen: scr_rack
+              NavigateScreen: scr_rack,
+              Group: "Setting"
+          },
+          {
+              TextValue: "PIC",
+              AdminOnly: true,
+              Icon: "Mail",
+              NavigateScreen: scr_pic,
+              Group: "Setting"
           },
           {
               TextValue: "User",
               AdminOnly: true,
               Icon: "Person",
-              NavigateScreen: scr_user
-          },
-          {
-              TextValue: "History",
-              AdminOnly: false,
-              Icon: "History",
-              NavigateScreen: scr_History
+              NavigateScreen: scr_user,
+              Group: "Setting"
           }
       ), nfIsAdmin Or !AdminOnly);
     OnStart: |-
