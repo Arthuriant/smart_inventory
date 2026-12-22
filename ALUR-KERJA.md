@@ -369,3 +369,9 @@ Format: `- [tanggal] file yang diubah | ringkasan | status: belum compile / comp
   tujuan (dis_item_v2) dan Transfer detail (item). Logika tidak berubah. | status: compile 2026-12-22 OK (0 error;
   28 warning delegasi lama, sama dengan baseline); sudah masuk sesi Studio, perlu File > Save | cek manual di Studio:
   simpan 1 Consume dan 1 Transfer (baru + edit) berhasil, item di detail benar; lalu File > Save.
+- [2026-12-22] mobile/scr_m_consume.pa.yaml | Error "missing column Merk" yang sama seperti Consume desktop: Patch detail
+  transaksi memakai item: r.itemRec (record dari lookup dis_stocks.dis_item_v2, skema sebelum kolom Merk). Diganti
+  LookUp(dis_item_v2S, dis_item_v2 = r.itemRec.dis_item_v2), pola yang sama dengan fix desktop (compile 0 error).
+  scr_m_receive aman (item langsung dari dis_item_v2S). | status: BELUM compile - app mobile tidak ada di env NEW
+  (pac canvas list), jadi belum bisa disambungkan ke Studio | cek manual di Studio app mobile: tidak ada error di
+  tombol simpan Consume; simpan 1 Consume berhasil dan item di detail benar.
