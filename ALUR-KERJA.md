@@ -345,3 +345,18 @@ Format: `- [tanggal] file yang diubah | ringkasan | status: belum compile / comp
   administrator (fxMenuItems AdminOnly); yang melihat memakai akun admin, jadi tidak ada perubahan. | status: belum
   compile | cek manual di Studio: screen scr_Transaction & scr_frm_Transaction hilang dari Tree view, Dashboard
   tanpa tombol New Transaction, "View all" membuka History, tidak ada error formula di App/Add_area; lalu File > Save.
+- [2026-12-22] app/scr_receive.pa.yaml, app/scr_transfer.pa.yaml | Delete transaksi sekarang mengembalikan stok
+  (dulu hanya hapus header + detail, "stock not restored"). btnRcvConfirmDel: qty tiap item (dijumlah per item) dikurangi
+  dari dis_stocks area_to. btnTfrConfirmDel: qty dikurangi dari area_to dan dikembalikan ke area_form (stok dibuat bila
+  belum ada di area asal; inactive -> false). Ditolak bila stok di area_to kurang dari qty transaksi (sudah dipakai
+  Consume / Transfer lanjutan), pesan menyebut item + stok; tidak ada yang dihapus. Urutan: hapus detail + header dulu,
+  stok baru diubah bila hapus berhasil. Collection baru colTrxDelLines / colTrxDelStock, context locDelBusy (tombol
+  Delete disabled selama proses). Teks konfirmasi menyebut area, label wrap 2 baris (Height 40). Masalah stok yang
+  masih terbuka: Edit Receive bisa membuat stok minus (tidak ada cek qty sudah terpakai); nomor transaksi bisa
+  bentrok / terpakai ulang; PK pakai RandBetween (hanya label, tidak ada alternate key). | status: compile 2026-12-22
+  (Studio sync + 2 file ini): 0 error / 0 warning dari kontrol baru; 9 error lama tetap ada dan sama persis di
+  baseline tanpa perubahan ini (btnConsRvConfirm, btnTfrP2Submit: Patch "missing column Merk", kolom Merk tidak ada
+  di repo, kemungkinan kolom baru di Dataverse). Belum di-paste ke Studio |
+  cek manual di Studio: tidak ada error formula di scr_receive / scr_transfer; Delete Receive -> stok area turun
+  sebesar qty; Delete Transfer -> stok To turun, From naik; Delete Receive yang sudah di-Consume -> ditolak dengan
+  pesan; lalu File > Save.
