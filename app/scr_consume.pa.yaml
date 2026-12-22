@@ -1453,7 +1453,7 @@ Screens:
                                                                 {
                                                                     header_id: newHeader,
                                                                     PK: trxNo & "-" & Text(RandBetween(1000, 9999)),
-                                                                    item: r.itemRec,
+                                                                    item: LookUp(dis_item_v2S, dis_item_v2 = r.itemRec.dis_item_v2),
                                                                     qty: r.amt
                                                                 }
                                                             );

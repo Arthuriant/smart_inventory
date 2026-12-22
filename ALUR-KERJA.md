@@ -360,3 +360,12 @@ Format: `- [tanggal] file yang diubah | ringkasan | status: belum compile / comp
   cek manual di Studio: tidak ada error formula di scr_receive / scr_transfer; Delete Receive -> stok area turun
   sebesar qty; Delete Transfer -> stok To turun, From naik; Delete Receive yang sudah di-Consume -> ditolak dengan
   pesan; lalu File > Save.
+- [2026-12-22] app/scr_consume.pa.yaml, app/scr_frm_transfer.pa.yaml | 9 error compile "missing column Merk" di
+  btnConsRvConfirm dan btnTfrP2Submit. Penyebab: kolom Merk (cr8a3_merk, opsional) ditambahkan Andika 18 Des di
+  cr8a3_dis_item_v2 langsung di Dataverse; record item yang dibawa lewat lookup dis_stocks.dis_item_v2 (colConsSel.itemRec,
+  colTfrCart.Item) masih bertipe skema lama, sedangkan Patch ke dis_trx_details / dis_stocks mengharapkan skema baru.
+  Refresh data source di Studio (dis_stocks, dis_item_v2S, dis_trx_details) tidak cukup. Perbaikan (saran Andika): 3 Patch
+  ambil record item lewat LookUp(dis_item_v2S, dis_item_v2 = <id>): Consume detail (item), Transfer stok baru di area
+  tujuan (dis_item_v2) dan Transfer detail (item). Logika tidak berubah. | status: compile 2026-12-22 OK (0 error;
+  28 warning delegasi lama, sama dengan baseline); sudah masuk sesi Studio, perlu File > Save | cek manual di Studio:
+  simpan 1 Consume dan 1 Transfer (baru + edit) berhasil, item di detail benar; lalu File > Save.

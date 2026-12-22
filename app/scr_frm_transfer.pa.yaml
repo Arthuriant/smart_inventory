@@ -1099,7 +1099,7 @@ Screens:
                                                                                       Defaults(dis_stocks),
                                                                                       {
                                                                                           PK: "STK-" & Text(Now(), "yyMMddHHmmss") & "-" & Text(RandBetween(100, 999)),
-                                                                                          dis_item_v2: it,
+                                                                                          dis_item_v2: LookUp(dis_item_v2S, dis_item_v2 = gi),
                                                                                           dis_area: ar,
                                                                                           qty: tot,
                                                                                           rack: rk
@@ -1117,7 +1117,7 @@ Screens:
                                                                           Patch(
                                                                               dis_trx_details,
                                                                               Defaults(dis_trx_details),
-                                                                              {header_id: hdr, PK: trxNo & "/" & Text(n.Value, "0000"), item: c.Item, qty: c.Qty}
+                                                                              {header_id: hdr, PK: trxNo & "/" & Text(n.Value, "0000"), item: LookUp(dis_item_v2S, dis_item_v2 = c.Item.dis_item_v2), qty: c.Qty}
                                                                           )
                                                                       )
                                                                   );
