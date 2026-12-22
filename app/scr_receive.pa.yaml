@@ -233,7 +233,7 @@ Screens:
                                     FillPortions: =1
                                     Font: =Font.'Segoe UI'
                                     FontWeight: =FontWeight.Semibold
-                                    Height: =20
+                                    Height: =40
                                     LayoutMinHeight: =0
                                     LayoutMinWidth: =0
                                     PaddingBottom: =0
@@ -241,14 +241,15 @@ Screens:
                                     PaddingRight: =0
                                     PaddingTop: =0
                                     Size: =13
-                                    Text: ="Delete transaction " & locSelectedRecord.transaction_number & " and all its details? Stock will not be restored."
-                                    Wrap: =false
+                                    Text: ="Delete transaction " & locSelectedRecord.transaction_number & "? Its qty is taken back out of " & locSelectedRecord.area_to.Name & "."
+                                    Wrap: =true
                               - btnRcvConfirmDel:
                                   Control: ModernButton
                                   Properties:
                                     AccessibleLabel: ="Delete"
                                     AlignInContainer: =AlignInContainer.Center
                                     BasePaletteColor: =RGBA(196, 43, 28, 1)
+                                    DisplayMode: =If(locDelBusy, DisplayMode.Disabled, DisplayMode.Edit)
                                     Font: =Font.'Segoe UI'
                                     Height: =36
                                     Icon: ="Delete"
@@ -256,32 +257,62 @@ Screens:
                                     LayoutMinWidth: =104
                                     OnSelect: |-
                                       =With(
-                                          {
-                                              target: locSelectedRecord,
-                                              lineCount: CountRows(Filter(dis_trx_details, header_id.dis_trx_header = locSelectedRecord.dis_trx_header))
-                                          },
-                                          // 1. Hapus semua baris di tabel detail yang nyambung ke header ini
-                                          RemoveIf(
-                                              dis_trx_details,
-                                              header_id.dis_trx_header = target.dis_trx_header
+                                          {target: locSelectedRecord, aTo: locSelectedRecord.area_to.dis_area},
+                                          // lines of this receive, summed per item, with the stock they went into
+                                          ClearCollect(
+                                              colTrxDelLines,
+                                              ForAll(
+                                                  Filter(dis_trx_details, header_id.dis_trx_header = locSelectedRecord.dis_trx_header) As d,
+                                                  {iid: d.item.dis_item_v2, Item: d.item, qty: d.qty}
+                                              )
                                           );
-                                          // 2. Setelah detail bersih, baru hapus headernya
-                                          Remove(dis_trx_headers, target);
+                                          ClearCollect(
+                                              colTrxDelStock,
+                                              ForAll(
+                                                  GroupBy(colTrxDelLines, iid, Rows) As g,
+                                                  With(
+                                                      {st: LookUp(dis_stocks, dis_item_v2.dis_item_v2 = g.iid And dis_area.dis_area = aTo)},
+                                                      {iid: g.iid, Name: First(g.Rows).Item.name, need: Sum(g.Rows, qty), sid: st.dis_stock, have: Coalesce(st.qty, 0)}
+                                                  )
+                                              )
+                                          );
                                           If(
-                                              IsEmpty(Errors(dis_trx_headers)),
-                                              Set(
-                                                  gblReceipt,
-                                                  {
-                                                      Screen: "Receive",
-                                                      Action: "Deleted",
-                                                      Title: target.transaction_number,
-                                                      Detail: "Type " & Text(target.type) & " | " & Text(lineCount) & " detail lines also deleted | stock not restored"
-                                                  }
-                                              );
-                                              UpdateContext({locShowDeleteConfirm: false});
-                                              // 3. Munculkan notifikasi
-                                              Notify("Transaction and all item details deleted successfully.", NotificationType.Success),
-                                              Notify("Failed to delete transaction. " & First(Errors(dis_trx_headers)).Message, NotificationType.Error)
+                                              // refuse when the area no longer holds what this receive brought in (already consumed / transferred)
+                                              !IsEmpty(Filter(colTrxDelStock, need > 0 And have < need)),
+                                              Notify(
+                                                  "Cannot delete: part of this receive is already used in " & target.area_to.Name & " - " &
+                                                  Concat(Filter(colTrxDelStock, need > 0 And have < need), Name & " (stock " & Text(have) & ", receive " & Text(need) & ")", ", ") &
+                                                  ". Correct those transactions first.",
+                                                  NotificationType.Error
+                                              ),
+                                              UpdateContext({locDelBusy: true});
+                                              RemoveIf(dis_trx_details, header_id.dis_trx_header = locSelectedRecord.dis_trx_header);
+                                              Remove(dis_trx_headers, target);
+                                              If(
+                                                  IsEmpty(Errors(dis_trx_details)) And IsEmpty(Errors(dis_trx_headers)),
+                                                  // transaction gone: take its qty back out of the area
+                                                  ForAll(
+                                                      Filter(colTrxDelStock, need <> 0 And !IsBlank(sid)) As s,
+                                                      Patch(dis_stocks, LookUp(dis_stocks, dis_stock = s.sid), {qty: s.have - s.need})
+                                                  );
+                                                  Set(
+                                                      gblReceipt,
+                                                      {
+                                                          Screen: "Receive",
+                                                          Action: "Deleted",
+                                                          Title: target.transaction_number,
+                                                          Detail: "Type " & Text(target.type) & " | " & Text(CountRows(colTrxDelLines)) & " detail lines deleted | qty " & Text(Sum(colTrxDelLines, qty)) & " taken out of " & target.area_to.Name
+                                                      }
+                                                  );
+                                                  UpdateContext({locShowDeleteConfirm: false, locDelBusy: false});
+                                                  If(
+                                                      IsEmpty(Errors(dis_stocks)),
+                                                      Notify("Transaction deleted and stock restored.", NotificationType.Success),
+                                                      Notify("Transaction deleted, but some stock could not be updated: check " & Concat(colTrxDelStock, Name, ", ") & " in " & target.area_to.Name & ".", NotificationType.Error)
+                                                  ),
+                                                  UpdateContext({locDelBusy: false});
+                                                  Notify("Failed to delete transaction, stock not changed. " & First(Errors(dis_trx_headers)).Message & First(Errors(dis_trx_details)).Message, NotificationType.Error)
+                                              )
                                           )
                                       )
                                     RadiusBottomLeft: =8
