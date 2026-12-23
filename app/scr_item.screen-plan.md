@@ -18,7 +18,7 @@ Type_14 category name, Type_15 min_qty, Type_16 uom, Type_17 status, Button15_8 
 "Delete").
 
 Preserved logic:
-- Dropdown2_2 `Items: =Choices(dis_item_v2S.dis_category_item)`, `ItemDisplayText: =ThisItem.code`.
+- Dropdown2_2 `Items: =Choices(dis_item_v2S.dis_category_item)`, `ItemDisplayText: =ThisItem.name`.
 - Gallery8_6 Items:
   `=Search(Filter(dis_item_v2S, IsBlank(Dropdown2_2.Selected) Or dis_category_item.dis_category_item = Dropdown2_2.Selected.dis_category_item), inp_search_4.Text, name, description)`.
 - Button31_2 `OnSelect: =NewForm(Form5_3); Navigate(scr_frm_item);`.

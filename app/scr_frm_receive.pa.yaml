@@ -296,7 +296,7 @@ Screens:
                                                       Appearance: =Appearance.Outline
                                                       Font: =Font.'Segoe UI'
                                                       Height: =36
-                                                      ItemDisplayText: =ThisItem.code
+                                                      ItemDisplayText: =ThisItem.name
                                                       Items: =dis_category_items
                                                       LayoutMinHeight: =0
                                                       LayoutMinWidth: =0
@@ -1315,7 +1315,7 @@ Screens:
                                     Default: =ddRcvP2Cat.Selected
                                     Font: =Font.'Segoe UI'
                                     Height: =36
-                                    ItemDisplayText: =ThisItem.code
+                                    ItemDisplayText: =ThisItem.name
                                     Items: =dis_category_items
                                     LayoutMinHeight: =0
                                     LayoutMinWidth: =0

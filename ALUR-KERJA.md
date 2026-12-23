@@ -375,3 +375,10 @@ Format: `- [tanggal] file yang diubah | ringkasan | status: belum compile / comp
   scr_m_receive aman (item langsung dari dis_item_v2S). | status: BELUM compile - app mobile tidak ada di env NEW
   (pac canvas list), jadi belum bisa disambungkan ke Studio | cek manual di Studio app mobile: tidak ada error di
   tombol simpan Consume; simpan 1 Consume berhasil dan item di detail benar.
+- [2026-12-23] app/scr_consume, scr_edt_receive, scr_frm_receive, scr_frm_transfer, scr_History, scr_item (.pa.yaml) |
+  Semua dropdown Category menampilkan nama panjang (ItemDisplayText ThisItem.code -> ThisItem.name): ddConsCat,
+  ddRcvE2Cat, ddRcvP2Cat, ddRcvP2NCat (item baru), ddTfrP2Cat, ddHistDCat, ddItmLCat. Form Item dan mobile sudah memakai
+  nama. Logika filter/simpan tidak berubah. Belum diubah (bukan dropdown app): teks kategori di preview Bulk Import dan
+  dropdown Category di template Excel masih kode. | status: compile OK (0 error, 28 warning delegasi lama), sync ulang =
+  perubahan masuk sesi Studio | cek manual di Studio: nama kategori tidak terpotong (Consume lebarnya 150); lalu
+  File > Save.

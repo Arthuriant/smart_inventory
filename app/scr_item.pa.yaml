@@ -386,7 +386,7 @@ Screens:
                                                 Appearance: =Appearance.Outline
                                                 Font: =Font.'Segoe UI'
                                                 Height: =36
-                                                ItemDisplayText: =ThisItem.code
+                                                ItemDisplayText: =ThisItem.name
                                                 Items: =Choices(dis_item_v2S.dis_category_item)
                                                 LayoutMinHeight: =0
                                                 LayoutMinWidth: =0
