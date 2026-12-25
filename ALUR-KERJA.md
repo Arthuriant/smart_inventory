@@ -382,3 +382,10 @@ Format: `- [tanggal] file yang diubah | ringkasan | status: belum compile / comp
   dropdown Category di template Excel masih kode. | status: compile OK (0 error, 28 warning delegasi lama), sync ulang =
   perubahan masuk sesi Studio | cek manual di Studio: nama kategori tidak terpotong (Consume lebarnya 150); lalu
   File > Save.
+- [2026-12-24] app/scr_user.pa.yaml, app/scr_consume.pa.yaml | (1) User: tombol "Add User" (btnUsrLAdd) di baris judul User List
+  (conUsrLListHead + txtUsrLListTitle, menggantikan txtUsrLCardTitle). Memakai form frmUsrL yang sama dalam mode New
+  (context locUsrNew); role default User. Save di mode New menolak nama kosong, email tidak valid, role kosong, dan email
+  yang sudah terdaftar. Email di-Trim saat simpan. (2) Consume: urutan filter jadi Search item (paling lebar, mengisi sisa),
+  Area 160, Category 128, Rack 128; Show non-active 140 -> 124. Logika filter tidak berubah. | status: compile OK (0 error, 28 warning
+  delegasi lama), sync ulang = perubahan dan urutan kontrol benar di sesi Studio | cek manual di Studio: tambah 1 user baru, coba email yang sudah ada -> ditolak, Edit
+  user lama tetap normal, urutan dan lebar filter Consume; lalu File > Save.
