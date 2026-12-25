@@ -1114,10 +1114,14 @@ Screens:
                                                                       Sequence(CountRows(colTfrCart)) As n,
                                                                       With(
                                                                           {c: Index(colTfrCart, n.Value)},
-                                                                          Patch(
-                                                                              dis_trx_details,
-                                                                              Defaults(dis_trx_details),
-                                                                              {header_id: hdr, PK: trxNo & "/" & Text(n.Value, "0000"), item: LookUp(dis_item_v2S, dis_item_v2 = c.Item.dis_item_v2), qty: c.Qty}
+                                                                          With(
+                                                                              // the id goes in a plain variable: c.Item.<id> inside the LookUp is sent to Dataverse as a column name and fails
+                                                                              {cid: c.Item.dis_item_v2},
+                                                                              Patch(
+                                                                                  dis_trx_details,
+                                                                                  Defaults(dis_trx_details),
+                                                                                  {header_id: hdr, PK: trxNo & "/" & Text(n.Value, "0000"), item: LookUp(dis_item_v2S, dis_item_v2 = cid), qty: c.Qty}
+                                                                              )
                                                                           )
                                                                       )
                                                                   );

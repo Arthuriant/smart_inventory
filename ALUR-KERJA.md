@@ -394,3 +394,10 @@ Format: `- [tanggal] file yang diubah | ringkasan | status: belum compile / comp
   (2) Area: tombol Add Area terpotong di kanan; conAreaVToolbar sekarang LayoutWrap (2 baris, Height 100), conAreaVTable 376,
   galAreaV 336. File lain hanya beda nilai default yang tidak ditulis Studio. | status: compile OK (0 error, 28 warning
   delegasi lama), Save + Publish 25 Des 15:49, dicek di app live (Area dan New Receive).
+- [2026-12-25] app/scr_frm_transfer.pa.yaml, app/scr_frm_item.pa.yaml | Dua bug yang ditemukan saat tes guide. (1) Transfer:
+  baris dis_trx_details tidak tersimpan (stok pindah, detail 0 item, error "Could not find a property named
+  cr8a3_dis_item_v2") karena LookUp(dis_item_v2S, dis_item_v2 = c.Item.dis_item_v2) dari fix Merk 22 Des; id sekarang
+  ditaruh dulu di variabel With ({cid: ...}). (2) Form Item: tanpa foto, ikon placeholder SVG ikut dikirim sebagai foto dan item
+  gagal tersimpan tanpa pesan (sejak 40afd1f); Update foto sekarang Blank() bila tidak ada foto, plus OnFailure yang menampilkan
+  error. | status: compile OK (0 error, 28 warning delegasi lama); dites di Preview dengan data ZZ TEST: Add Item tanpa foto,
+  Transfer baru, Edit Transfer, stok benar. Save + Publish 25 Des 16:22 (versi 42).
