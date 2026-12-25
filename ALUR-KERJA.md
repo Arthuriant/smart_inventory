@@ -389,3 +389,8 @@ Format: `- [tanggal] file yang diubah | ringkasan | status: belum compile / comp
   Area 160, Category 128, Rack 128; Show non-active 140 -> 124. Logika filter tidak berubah. | status: compile OK (0 error, 28 warning
   delegasi lama), sync ulang = perubahan dan urutan kontrol benar di sesi Studio | cek manual di Studio: tambah 1 user baru, coba email yang sudah ada -> ditolak, Edit
   user lama tetap normal, urutan dan lebar filter Consume; lalu File > Save.
+- [2026-12-25] app/scr_frm_receive.pa.yaml, app/Area.pa.yaml | (1) Repo disamakan dengan app live: New Receive memakai tampilan
+  Cart (popup) buatan Arfandi (versi live 39, 24 Des), diambil dari hasil sync_canvas. Jangan compile versi 2 panel yang lama.
+  (2) Area: tombol Add Area terpotong di kanan; conAreaVToolbar sekarang LayoutWrap (2 baris, Height 100), conAreaVTable 376,
+  galAreaV 336. File lain hanya beda nilai default yang tidak ditulis Studio. | status: compile OK (0 error, 28 warning
+  delegasi lama), Save + Publish 25 Des 15:49, dicek di app live (Area dan New Receive).

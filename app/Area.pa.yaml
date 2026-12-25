@@ -823,12 +823,14 @@ Screens:
                                         Properties:
                                           DropShadow: =DropShadow.None
                                           FillPortions: =0
-                                          Height: =56
+                                          Height: =100
                                           LayoutAlignItems: =LayoutAlignItems.End
                                           LayoutDirection: =LayoutDirection.Horizontal
                                           LayoutGap: =8
+                                          LayoutJustifyContent: =LayoutJustifyContent.End
                                           LayoutMinHeight: =0
                                           LayoutMinWidth: =0
+                                          LayoutWrap: =true
                                           RadiusBottomLeft: =0
                                           RadiusBottomRight: =0
                                           RadiusTopLeft: =0
@@ -1128,7 +1130,7 @@ Screens:
                                         Properties:
                                           DropShadow: =DropShadow.None
                                           FillPortions: =0
-                                          Height: =420
+                                          Height: =376
                                           LayoutAlignItems: =LayoutAlignItems.Stretch
                                           LayoutDirection: =LayoutDirection.Vertical
                                           LayoutGap: =4
@@ -1274,7 +1276,7 @@ Screens:
                                                 AccessibleLabel: ="Area list"
                                                 Fill: =RGBA(226, 230, 239, 1)
                                                 FillPortions: =0
-                                                Height: =380
+                                                Height: =336
                                                 Items: "=Filter(\n    dis_areas,\n    \n    // 1. Filter berdasarkan Geounit\n    IsBlank(ddAreaVGeo.Selected) Or (location.dis_geounit.dis_geounit = ddAreaVGeo.Selected.dis_geounit Or (IsBlank(location) And 'elv_location (cr8a3_elv_location)'.dis_geounit.dis_geounit = ddAreaVGeo.Selected.dis_geounit)),\n    \n    // 2. Filter berdasarkan Location\n    IsBlank(ddAreaVLoc.Selected) Or (location.dis_location = ddAreaVLoc.Selected.dis_location Or (IsBlank(location) And 'elv_location (cr8a3_elv_location)'.dis_location = ddAreaVLoc.Selected.dis_location)),\n    \n    // 3. Filter berdasarkan Area\n    IsBlank(ddAreaVArea.Selected) Or dis_area = ddAreaVArea.Selected.dis_area,\n    \n    // 4. Pencarian Teks (Meniru referensi yang berhasil)\n    IsBlank(inpAreaVSearch.Text) Or StartsWith(Name, inpAreaVSearch.Text),\n    \n    // 5. Filter berdasarkan Business Line (panel kiri)\n    IsBlank(locBlSel) Or elv_dis_subblid.dis_subbl = locBlSel.dis_subbl\n)"
                                                 LayoutMinHeight: =0
                                                 LayoutMinWidth: =0
