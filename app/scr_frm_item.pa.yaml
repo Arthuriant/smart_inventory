@@ -715,7 +715,7 @@ Screens:
                                           DisplayName: =DataSourceInfo([@dis_item_v2S],DataSourceInfo.DisplayName,Image)
                                           Height: =176
                                           Required: =false
-                                          Update: =If(IsBlank(AddPicture1_ItmF.Media) And IsBlank(Self.Default), Blank(), Image6_ItmF.Image)
+                                          Update: =If(IsBlank(AddPicture1_ItmF.Media), ThisItem.Image.Full, AddPicture1_ItmF.Media)
                                           Width: =Parent.Width / 2
                                           X: =1
                                           Y: =4

@@ -401,3 +401,8 @@ Format: `- [tanggal] file yang diubah | ringkasan | status: belum compile / comp
   gagal tersimpan tanpa pesan (sejak 40afd1f); Update foto sekarang Blank() bila tidak ada foto, plus OnFailure yang menampilkan
   error. | status: compile OK (0 error, 28 warning delegasi lama); dites di Preview dengan data ZZ TEST: Add Item tanpa foto,
   Transfer baru, Edit Transfer, stok benar. Save + Publish 25 Des 16:22 (versi 42).
+- [2026-12-25] app/scr_frm_item.pa.yaml | Bug lama: menyimpan Edit Item pada item berfoto menimpa foto asli dengan thumbnail 144x144
+  (form selalu mengirim nilai kartu foto, dan ThisItem.Image / Parent.Default adalah thumbnail). Update kartu foto sekarang
+  If(IsBlank(AddPicture1_ItmF.Media), ThisItem.Image.Full, AddPicture1_ItmF.Media). | status: compile OK (0 error, 28 warning
+  lama); dites di Preview: edit item berfoto (foto 800x600 tetap identik), Add Item dan Edit Item tanpa foto. Unggah foto baru
+  belum dites. Save + Publish 25 Des 17:00 (versi 43).
