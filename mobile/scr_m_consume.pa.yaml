@@ -682,10 +682,15 @@ Screens:
                               LayoutMinHeight: =0
                               LayoutMinWidth: =0
                               OnSelect: |-
-                                =If(
+                                =With(
+                                    // one read of the latest stock for all selected rows
+                                    {stIds: ForAll(Filter(colConsSel, amt > 0) As c, c.stockId)},
+                                    ClearCollect(colConsNow, Filter(dis_stocks, dis_stock in stIds))
+                                );
+                                If(
                                     CountIf(colConsSel, amt > 0) = 0,
                                     Notify("Enter a quantity (Qty) for at least 1 item to consume!", NotificationType.Error),
-                                    CountIf(colConsSel, amt > LookUp(dis_stocks, dis_stock = stockId).qty Or amt < 0) > 0,
+                                    CountRows(Filter(colConsSel As c, c.amt > Coalesce(LookUp(colConsNow, dis_stock = c.stockId).qty, 0) Or c.amt < 0)) > 0,
                                     Notify("Qty exceeds available stock!", NotificationType.Error),
                                     UpdateContext({locConsConfirm: true})
                                 )
@@ -961,33 +966,53 @@ Screens:
                               LayoutMinWidth: =0
                               OnSelect: |-
                                 =UpdateContext({locConsBusy: true});
+                                // 1. One read of the latest stock of every selected row and of the last transaction number, at the same time
                                 With(
-                                    {
-                                        // Selected rows, read against the LATEST stock record
-                                        selRows: ForAll(
-                                            Filter(colConsSel, amt > 0) As c,
-                                            With(
-                                                {st: LookUp(dis_stocks, dis_stock = c.stockId)},
-                                                {stockId: c.stockId, itemRec: st.dis_item_v2, areaId: st.dis_area.dis_area, amt: c.amt, avail: st.qty}
-                                            )
-                                        )
-                                    },
-                                    // 1. Validation
-                                    If(
-                                        CountRows(selRows) = 0,
-                                        Notify("Enter a quantity (Qty) for at least 1 item to consume!", NotificationType.Error),
-                                        IsBlank(ddConsReq.Selected),
-                                        Notify("Choose a Requirement (Workshop / Material Request / Unit)!", NotificationType.Error),
-                                        CountIf(selRows, amt > avail Or amt < 0) > 0,
-                                        Notify("Qty exceeds available stock!", NotificationType.Error),
+                                    {stIds: ForAll(Filter(colConsSel, amt > 0) As c, c.stockId)},
+                                    Concurrent(
+                                        ClearCollect(colConsNow, Filter(dis_stocks, dis_stock in stIds)),
+                                        ClearCollect(colConsLast, FirstN(Sort(dis_trx_headers, 'Created On', SortOrder.Descending), 1))
+                                    )
+                                );
+                                ClearCollect(
+                                    colConsLine,
+                                    ForAll(
+                                        Filter(colConsSel, amt > 0) As c,
                                         With(
-                                            {varLastTrx: First(Sort(dis_trx_headers, 'Created On', SortOrder.Descending)).transaction_number},
-                                            With(
-                                                {
-                                                    areaIds: Distinct(selRows, areaId),
-                                                    varNextIndex: If(IsBlank(varLastTrx), 1, Value(Right(varLastTrx, 4)) + 1)
-                                                },
-                                                // 2. One Consume header per stock area
+                                            {st: LookUp(colConsNow, dis_stock = c.stockId)},
+                                            {stockId: c.stockId, itemId: st.dis_item_v2.dis_item_v2, areaId: st.dis_area.dis_area, amt: c.amt, avail: Coalesce(st.qty, 0)}
+                                        )
+                                    )
+                                );
+                                // 2. Validation (a stock row that could not be read counts as 0 available)
+                                If(
+                                    CountRows(colConsLine) = 0,
+                                    Notify("Enter a quantity (Qty) for at least 1 item to consume!", NotificationType.Error),
+                                    IsBlank(ddConsReq.Selected),
+                                    Notify("Choose a Requirement (Workshop / Material Request / Unit)!", NotificationType.Error),
+                                    CountIf(colConsLine, amt > avail) > 0,
+                                    Notify("Qty exceeds available stock!", NotificationType.Error),
+                                    // Full item and area records for the lookups
+                                    With(
+                                        {
+                                            itIds: ForAll(colConsLine As l, l.itemId),
+                                            arIds: ForAll(colConsLine As l, l.areaId)
+                                        },
+                                        Concurrent(
+                                            ClearCollect(colConsItm, Filter(dis_item_v2S, dis_item_v2 in itIds)),
+                                            ClearCollect(colConsAr, Filter(dis_areas, dis_area in arIds))
+                                        )
+                                    );
+                                    With(
+                                        {
+                                            areaIds: Distinct(colConsLine, areaId),
+                                            varLastTrx: First(colConsLast).transaction_number
+                                        },
+                                        With(
+                                            {varNextIndex: If(IsBlank(varLastTrx), 1, Value(Right(varLastTrx, 4)) + 1)},
+                                            // 3. One Consume header per stock area
+                                            ClearCollect(
+                                                colConsHdr,
                                                 ForAll(
                                                     Sequence(CountRows(areaIds)) As s,
                                                     With(
@@ -995,48 +1020,62 @@ Screens:
                                                             aId: Index(areaIds, s.Value).Value,
                                                             trxNo: Text(Now(), "dd/mm/yy/") & Text(varNextIndex + s.Value - 1, "0000")
                                                         },
-                                                        With(
-                                                            {
-                                                                newHeader: Patch(
-                                                                    dis_trx_headers,
-                                                                    Defaults(dis_trx_headers),
-                                                                    {
-                                                                        transaction_number: trxNo,
-                                                                        type: 'type (dis_trx_headers)'.Consume,
-                                                                        requirement: ddConsReq.Selected.Value,
-                                                                        area_form: LookUp(dis_areas, dis_area = aId)
-                                                                    }
-                                                                )
-                                                            },
-                                                            // 3. Detail rows + deduct the latest stock
-                                                            ForAll(
-                                                                Filter(selRows, areaId = aId) As r,
-                                                                Patch(
-                                                                    dis_trx_details,
-                                                                    Defaults(dis_trx_details),
-                                                                    {
-                                                                        header_id: newHeader,
-                                                                        PK: trxNo & "-" & Text(RandBetween(1000, 9999)),
-                                                                        item: LookUp(dis_item_v2S, dis_item_v2 = r.itemRec.dis_item_v2),
-                                                                        qty: r.amt
-                                                                    }
-                                                                );
-                                                                Patch(
-                                                                    dis_stocks,
-                                                                    LookUp(dis_stocks, dis_stock = r.stockId),
-                                                                    {qty: LookUp(dis_stocks, dis_stock = r.stockId).qty - r.amt}
-                                                                )
+                                                        {
+                                                            areaId: aId,
+                                                            trxNo: trxNo,
+                                                            hdr: Patch(
+                                                                dis_trx_headers,
+                                                                Defaults(dis_trx_headers),
+                                                                {
+                                                                    transaction_number: trxNo,
+                                                                    type: 'type (dis_trx_headers)'.Consume,
+                                                                    requirement: ddConsReq.Selected.Value,
+                                                                    area_form: LookUp(colConsAr, dis_area = aId)
+                                                                }
                                                             )
-                                                        )
+                                                        }
                                                     )
                                                 )
                                             )
+                                        )
+                                    );
+                                    If(
+                                        CountRows(Filter(colConsHdr, IsBlank(hdr.dis_trx_header))) > 0,
+                                        Notify("Consume was not saved, stock is unchanged. " & First(Errors(dis_trx_headers)).Message, NotificationType.Error),
+                                        // 4. All detail rows in one save
+                                        Patch(
+                                            dis_trx_details,
+                                            ForAll(
+                                                colConsLine As l,
+                                                With(
+                                                    {h: LookUp(colConsHdr, areaId = l.areaId)},
+                                                    {
+                                                        header_id: h.hdr,
+                                                        PK: h.trxNo & "-" & Text(RandBetween(1000, 9999)),
+                                                        item: LookUp(colConsItm, dis_item_v2 = l.itemId),
+                                                        qty: l.amt
+                                                    }
+                                                )
+                                            )
                                         );
-                                        // 4. Reset input, notify
-                                        Clear(colConsSel);
-                                        Reset(ddConsReq);
-                                        UpdateContext({locConsConfirm: false});
-                                        Notify("Consume transaction saved and stock has been reduced!", NotificationType.Success)
+                                        If(
+                                            !IsEmpty(Errors(dis_trx_details)),
+                                            Notify("Items were not saved, stock is unchanged. Check " & First(colConsHdr).trxNo & " in History. " & First(Errors(dis_trx_details)).Message, NotificationType.Error),
+                                            // 5. All stock rows in one save, from the latest stock
+                                            Patch(
+                                                dis_stocks,
+                                                ForAll(colConsLine As l, {dis_stock: l.stockId, qty: l.avail - l.amt})
+                                            );
+                                            If(
+                                                !IsEmpty(Errors(dis_stocks)),
+                                                Notify("Transaction " & First(colConsHdr).trxNo & " is saved, but some stock was not reduced. Check the stock before you try again. " & First(Errors(dis_stocks)).Message, NotificationType.Error),
+                                                Notify("Consume transaction saved and stock has been reduced!", NotificationType.Success)
+                                            );
+                                            // 6. Reset input
+                                            Clear(colConsSel);
+                                            Reset(ddConsReq)
+                                        );
+                                        UpdateContext({locConsConfirm: false})
                                     )
                                 );
                                 UpdateContext({locConsBusy: false})

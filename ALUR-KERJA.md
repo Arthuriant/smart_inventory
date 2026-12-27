@@ -420,3 +420,10 @@ Format: `- [tanggal] file yang diubah | ringkasan | status: belum compile / comp
   tersimpan +-8,5 detik di Preview; grafik Desember 20 -> 2,5 detik. Publish 27 Des 14:14.
   Diukur di app live: Consume 1 item +-9,5 detik -> +-2,3 detik. Data ZZ TEST sudah dihapus. Pesan error belum dites (tidak ada
   simpan yang gagal).
+- [2026-12-27] mobile/scr_m_consume.pa.yaml, mobile/scr_m_receive.pa.yaml, mobile/scr_m_dashboard.pa.yaml | Simpan Consume / Receive
+  mobile dipercepat, pola sama dengan desktop: baca data sekali (Concurrent), lalu semua detail dan semua stok masing-masing
+  satu Patch; urutan header -> detail -> stok, berhenti dengan pesan error bila satu langkah gagal. 6 angka dan daftar di
+  Dashboard hanya dihitung bila App.ActiveScreen = scr_m_dashboard. Studio mobile ternyata masih memakai item: r.itemRec
+  (error "missing column Merk", perbaikan 22 Des belum pernah masuk Studio); rumus baru memakai record dari dis_item_v2S.
+  | status: compile OK (0 error, 2 warning delegasi lama), sync balik sama dengan repo, sudah Save di Studio. Di Preview baru
+  dicek tampilan (Consume, popup konfirmasi, Dashboard). BELUM dites simpan dan BELUM Publish.

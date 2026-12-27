@@ -231,7 +231,7 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
-                                    Text: =Text(CountIf(Filter(If(locDashAll, Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -0, TimeUnit.Days)), Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -0, TimeUnit.Days), 'Created By'.User = nfMySysUserId)), area_form.dis_area in nfMyAreaIds Or area_to.dis_area in nfMyAreaIds), true))
+                                    Text: =If(App.ActiveScreen = scr_m_dashboard, Text(CountIf(Filter(If(locDashAll, Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -0, TimeUnit.Days)), Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -0, TimeUnit.Days), 'Created By'.User = nfMySysUserId)), area_form.dis_area in nfMyAreaIds Or area_to.dis_area in nfMyAreaIds), true)))
                                     Wrap: =false
                               - txtDashD1Sub:
                                   Control: ModernText@1.0.2
@@ -301,7 +301,7 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
-                                    Text: =Text(CountIf(Filter(If(locDashAll, Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -6, TimeUnit.Days)), Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -6, TimeUnit.Days), 'Created By'.User = nfMySysUserId)), area_form.dis_area in nfMyAreaIds Or area_to.dis_area in nfMyAreaIds), true))
+                                    Text: =If(App.ActiveScreen = scr_m_dashboard, Text(CountIf(Filter(If(locDashAll, Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -6, TimeUnit.Days)), Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -6, TimeUnit.Days), 'Created By'.User = nfMySysUserId)), area_form.dis_area in nfMyAreaIds Or area_to.dis_area in nfMyAreaIds), true)))
                                     Wrap: =false
                               - txtDashD7Sub:
                                   Control: ModernText@1.0.2
@@ -371,7 +371,7 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
-                                    Text: =Text(CountIf(Filter(If(locDashAll, Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -29, TimeUnit.Days)), Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -29, TimeUnit.Days), 'Created By'.User = nfMySysUserId)), area_form.dis_area in nfMyAreaIds Or area_to.dis_area in nfMyAreaIds), true))
+                                    Text: =If(App.ActiveScreen = scr_m_dashboard, Text(CountIf(Filter(If(locDashAll, Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -29, TimeUnit.Days)), Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -29, TimeUnit.Days), 'Created By'.User = nfMySysUserId)), area_form.dis_area in nfMyAreaIds Or area_to.dis_area in nfMyAreaIds), true)))
                                     Wrap: =false
                               - txtDashD30Sub:
                                   Control: ModernText@1.0.2
@@ -458,7 +458,7 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
-                                    Text: =Text(CountIf(Filter(If(locDashAll, Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -29, TimeUnit.Days)), Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -29, TimeUnit.Days), 'Created By'.User = nfMySysUserId)), area_form.dis_area in nfMyAreaIds Or area_to.dis_area in nfMyAreaIds), type = 'type (dis_trx_headers)'.Consume))
+                                    Text: =If(App.ActiveScreen = scr_m_dashboard, Text(CountIf(Filter(If(locDashAll, Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -29, TimeUnit.Days)), Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -29, TimeUnit.Days), 'Created By'.User = nfMySysUserId)), area_form.dis_area in nfMyAreaIds Or area_to.dis_area in nfMyAreaIds), type = 'type (dis_trx_headers)'.Consume)))
                                     Wrap: =false
                               - txtDashTConsSub:
                                   Control: ModernText@1.0.2
@@ -528,7 +528,7 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
-                                    Text: =Text(CountIf(Filter(If(locDashAll, Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -29, TimeUnit.Days)), Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -29, TimeUnit.Days), 'Created By'.User = nfMySysUserId)), area_form.dis_area in nfMyAreaIds Or area_to.dis_area in nfMyAreaIds), type = 'type (dis_trx_headers)'.Receive))
+                                    Text: =If(App.ActiveScreen = scr_m_dashboard, Text(CountIf(Filter(If(locDashAll, Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -29, TimeUnit.Days)), Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -29, TimeUnit.Days), 'Created By'.User = nfMySysUserId)), area_form.dis_area in nfMyAreaIds Or area_to.dis_area in nfMyAreaIds), type = 'type (dis_trx_headers)'.Receive)))
                                     Wrap: =false
                               - txtDashTRecvSub:
                                   Control: ModernText@1.0.2
@@ -598,7 +598,7 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
-                                    Text: =Text(CountIf(Filter(If(locDashAll, Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -29, TimeUnit.Days)), Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -29, TimeUnit.Days), 'Created By'.User = nfMySysUserId)), area_form.dis_area in nfMyAreaIds Or area_to.dis_area in nfMyAreaIds), type = 'type (dis_trx_headers)'.Transfer))
+                                    Text: =If(App.ActiveScreen = scr_m_dashboard, Text(CountIf(Filter(If(locDashAll, Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -29, TimeUnit.Days)), Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -29, TimeUnit.Days), 'Created By'.User = nfMySysUserId)), area_form.dis_area in nfMyAreaIds Or area_to.dis_area in nfMyAreaIds), type = 'type (dis_trx_headers)'.Transfer)))
                                     Wrap: =false
                               - txtDashTTrfSub:
                                   Control: ModernText@1.0.2
@@ -694,16 +694,20 @@ Screens:
                             Properties:
                               AccessibleLabel: ="Recent transactions"
                               Items: |-
-                                =FirstN(
-                                    Filter(
-                                        Sort(
-                                            If(locDashAll, Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -29, TimeUnit.Days)), Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -29, TimeUnit.Days), 'Created By'.User = nfMySysUserId)),
-                                            'Created On',
-                                            SortOrder.Descending
+                                =If(
+                                    // only on this screen: otherwise it reloads after every save on Consume / Receive
+                                    App.ActiveScreen = scr_m_dashboard,
+                                    FirstN(
+                                        Filter(
+                                            Sort(
+                                                If(locDashAll, Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -29, TimeUnit.Days)), Filter(dis_trx_headers, 'Created On' >= DateAdd(Today(), -29, TimeUnit.Days), 'Created By'.User = nfMySysUserId)),
+                                                'Created On',
+                                                SortOrder.Descending
+                                            ),
+                                            area_form.dis_area in nfMyAreaIds Or area_to.dis_area in nfMyAreaIds
                                         ),
-                                        area_form.dis_area in nfMyAreaIds Or area_to.dis_area in nfMyAreaIds
-                                    ),
-                                    10
+                                        10
+                                    )
                                 )
                               LayoutMinHeight: =0
                               LayoutMinWidth: =0

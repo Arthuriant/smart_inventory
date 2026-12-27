@@ -700,59 +700,107 @@ Screens:
                                     Notify("Every item needs a qty of at least 1.", NotificationType.Error),
                                     With(
                                         {
-                                            ar: LookUp(dis_areas, dis_area = ddRcvArea.Selected.dis_area),
                                             aid: ddRcvArea.Selected.dis_area,
-                                            varLastTrx: First(Sort(dis_trx_headers, 'Created On', SortOrder.Descending)).transaction_number
+                                            itIds: ForAll(colRcvM As c, c.itemId),
+                                            rkIds: ForAll(colRcvM As c, c.RackId)
                                         },
+                                        // One read of everything the save needs, at the same time
+                                        Concurrent(
+                                            ClearCollect(colRcvNow, Filter(dis_stocks, dis_area.dis_area = aid, dis_item_v2.dis_item_v2 in itIds)),
+                                            ClearCollect(colRcvRk, Filter(dis_racks, dis_rack in rkIds)),
+                                            ClearCollect(colRcvAr, Filter(dis_areas, dis_area = aid)),
+                                            ClearCollect(colRcvLast, FirstN(Sort(dis_trx_headers, 'Created On', SortOrder.Descending), 1))
+                                        );
                                         With(
-                                            {trxNo: Text(Now(), "dd/mm/yy/") & Text(If(IsBlank(varLastTrx), 1, Value(Right(varLastTrx, 4)) + 1), "0000")},
+                                            {
+                                                ar: First(colRcvAr),
+                                                varLastTrx: First(colRcvLast).transaction_number
+                                            },
                                             With(
-                                                {
-                                                    hdr: Patch(
-                                                        dis_trx_headers,
-                                                        Defaults(dis_trx_headers),
-                                                        {
-                                                            transaction_number: trxNo,
-                                                            type: 'type (dis_trx_headers)'.Receive,
-                                                            area_to: ar
-                                                        }
-                                                    )
-                                                },
-                                                // 1 detail per line; stock goes up in the area; a chosen rack is stored on the stock row
-                                                ForAll(
-                                                    colRcvM As c,
-                                                    Patch(
-                                                        dis_trx_details,
-                                                        Defaults(dis_trx_details),
-                                                        {header_id: hdr, PK: trxNo & "-" & Text(RandBetween(1000, 9999)), item: c.Item, qty: c.Qty}
-                                                    );
-                                                    With(
-                                                        {
-                                                            st: With({iid: c.itemId}, LookUp(dis_stocks, dis_item_v2.dis_item_v2 = iid And dis_area.dis_area = aid)),
-                                                            rk: If(c.RackId = nfNoRack, Blank(), With({rid: c.RackId}, LookUp(dis_racks, dis_rack = rid)))
-                                                        },
-                                                        If(
-                                                            IsBlank(st),
-                                                            Patch(
-                                                                dis_stocks,
-                                                                Defaults(dis_stocks),
-                                                                {
-                                                                    PK: "STK-" & Text(Now(), "yyMMddHHmmss") & "-" & Text(RandBetween(10, 99)),
-                                                                    dis_item_v2: c.Item,
-                                                                    dis_area: ar,
-                                                                    qty: c.Qty,
-                                                                    rack: rk
-                                                                }
-                                                            ),
-                                                            // "(No rack)" keeps the rack the stock row already has
-                                                            Patch(dis_stocks, st, {qty: st.qty + c.Qty, rack: If(IsBlank(rk), st.rack, rk), inactive: false})
+                                                {trxNo: Text(Now(), "dd/mm/yy/") & Text(If(IsBlank(varLastTrx), 1, Value(Right(varLastTrx, 4)) + 1), "0000")},
+                                                With(
+                                                    {
+                                                        hdr: Patch(
+                                                            dis_trx_headers,
+                                                            Defaults(dis_trx_headers),
+                                                            {
+                                                                transaction_number: trxNo,
+                                                                type: 'type (dis_trx_headers)'.Receive,
+                                                                area_to: ar
+                                                            }
                                                         )
+                                                    },
+                                                    If(
+                                                        IsBlank(hdr.dis_trx_header),
+                                                        Notify("Receive was not saved, stock is unchanged. " & First(Errors(dis_trx_headers)).Message, NotificationType.Error),
+                                                        // 1 detail per line, all in one save
+                                                        Patch(
+                                                            dis_trx_details,
+                                                            ForAll(
+                                                                colRcvM As c,
+                                                                {header_id: hdr, PK: trxNo & "-" & Text(RandBetween(1000, 9999)), item: c.Item, qty: c.Qty}
+                                                            )
+                                                        );
+                                                        If(
+                                                            !IsEmpty(Errors(dis_trx_details)),
+                                                            Notify("Items were not saved, stock is unchanged. Check " & trxNo & " in History. " & First(Errors(dis_trx_details)).Message, NotificationType.Error),
+                                                            // Stock goes up in the area; a chosen rack is stored on the stock row
+                                                            ClearCollect(
+                                                                colRcvLine,
+                                                                ForAll(
+                                                                    colRcvM As c,
+                                                                    With(
+                                                                        {iid: c.itemId, rid: c.RackId},
+                                                                        {
+                                                                            Item: c.Item,
+                                                                            Qty: c.Qty,
+                                                                            rk: LookUp(colRcvRk, dis_rack = rid),
+                                                                            st: LookUp(colRcvNow, dis_item_v2.dis_item_v2 = iid)
+                                                                        }
+                                                                    )
+                                                                )
+                                                            );
+                                                            If(
+                                                                !IsEmpty(Filter(colRcvLine, !IsBlank(st.dis_stock))),
+                                                                Patch(
+                                                                    dis_stocks,
+                                                                    ForAll(
+                                                                        Filter(colRcvLine, !IsBlank(st.dis_stock)) As x,
+                                                                        // "(No rack)" keeps the rack the stock row already has
+                                                                        {dis_stock: x.st.dis_stock, qty: x.st.qty + x.Qty, rack: If(IsBlank(x.rk), x.st.rack, x.rk), inactive: false}
+                                                                    )
+                                                                )
+                                                            );
+                                                            With(
+                                                                {er1: First(Errors(dis_stocks)).Message},
+                                                                If(
+                                                                    !IsEmpty(Filter(colRcvLine, IsBlank(st.dis_stock))),
+                                                                    Patch(
+                                                                        dis_stocks,
+                                                                        ForAll(
+                                                                            Filter(colRcvLine, IsBlank(st.dis_stock)) As x,
+                                                                            {
+                                                                                PK: "STK-" & Text(Now(), "yyMMddHHmmss") & "-" & Text(RandBetween(1000, 9999)),
+                                                                                dis_item_v2: x.Item,
+                                                                                dis_area: ar,
+                                                                                qty: x.Qty,
+                                                                                rack: x.rk
+                                                                            }
+                                                                        )
+                                                                    )
+                                                                );
+                                                                If(
+                                                                    !IsBlank(er1) Or !IsEmpty(Errors(dis_stocks)),
+                                                                    Notify("Receive " & trxNo & " is saved, but some stock was not updated. Check the stock before you try again. " & Coalesce(er1, First(Errors(dis_stocks)).Message), NotificationType.Error),
+                                                                    Notify("Receive " & trxNo & " saved & stock updated!", NotificationType.Success)
+                                                                )
+                                                            );
+                                                            Clear(colRcvM);
+                                                            Reset(inpRcvSearch)
+                                                        );
+                                                        UpdateContext({locRcvConfirm: false})
                                                     )
-                                                );
-                                                Clear(colRcvM);
-                                                Reset(inpRcvSearch);
-                                                UpdateContext({locRcvConfirm: false});
-                                                Notify("Receive " & trxNo & " saved & stock updated!", NotificationType.Success)
+                                                )
                                             )
                                         )
                                     )
