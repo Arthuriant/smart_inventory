@@ -171,7 +171,7 @@ Screens:
                                               Control: ModernText
                                               Properties:
                                                 AccessibleLabel: |-
-                                                  ="Total Item " & Text(With({ids: If(IsBlank(ddDashAreaFt.Selected) Or ddDashAreaFt.Selected.AreaId = GUID("00000000-0000-0000-0000-000000000000"), nfMyAreaIds, Table({Value: ddDashAreaFt.Selected.AreaId}))}, CountRows(Distinct(Filter(dis_stocks, dis_area.dis_area in ids, qty > 0), dis_item_v2.dis_item_v2))))
+                                                  ="Total Item " & Text(If(App.ActiveScreen = scr_dashboard, With({ids: If(IsBlank(ddDashAreaFt.Selected) Or ddDashAreaFt.Selected.AreaId = GUID("00000000-0000-0000-0000-000000000000"), nfMyAreaIds, Table({Value: ddDashAreaFt.Selected.AreaId}))}, CountRows(Distinct(Filter(dis_stocks, dis_area.dis_area in ids, qty > 0), dis_item_v2.dis_item_v2)))))
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 Color: =RGBA(31, 41, 55, 1)
                                                 Font: =Font.'Segoe UI'
@@ -185,7 +185,7 @@ Screens:
                                                 PaddingTop: =0
                                                 Size: =28
                                                 Text: |-
-                                                  =With({ids: If(IsBlank(ddDashAreaFt.Selected) Or ddDashAreaFt.Selected.AreaId = GUID("00000000-0000-0000-0000-000000000000"), nfMyAreaIds, Table({Value: ddDashAreaFt.Selected.AreaId}))}, Text(CountRows(Distinct(Filter(dis_stocks, dis_area.dis_area in ids, qty > 0), dis_item_v2.dis_item_v2))))
+                                                  =If(App.ActiveScreen = scr_dashboard, With({ids: If(IsBlank(ddDashAreaFt.Selected) Or ddDashAreaFt.Selected.AreaId = GUID("00000000-0000-0000-0000-000000000000"), nfMyAreaIds, Table({Value: ddDashAreaFt.Selected.AreaId}))}, Text(CountRows(Distinct(Filter(dis_stocks, dis_area.dis_area in ids, qty > 0), dis_item_v2.dis_item_v2)))))
                                                 Wrap: =false
                                           - txtDashKpiItemsCap:
                                               Control: ModernText
@@ -282,7 +282,7 @@ Screens:
                                               Control: ModernText
                                               Properties:
                                                 AccessibleLabel: |-
-                                                  ="Stock below minimum " & Text(With({ids: If(IsBlank(ddDashAreaFt.Selected) Or ddDashAreaFt.Selected.AreaId = GUID("00000000-0000-0000-0000-000000000000"), nfMyAreaIds, Table({Value: ddDashAreaFt.Selected.AreaId}))}, CountRows(Filter(nfLowStock, dis_area.dis_area in ids))))
+                                                  ="Stock below minimum " & Text(If(App.ActiveScreen = scr_dashboard, With({ids: If(IsBlank(ddDashAreaFt.Selected) Or ddDashAreaFt.Selected.AreaId = GUID("00000000-0000-0000-0000-000000000000"), nfMyAreaIds, Table({Value: ddDashAreaFt.Selected.AreaId}))}, CountRows(Filter(nfLowStock, dis_area.dis_area in ids)))))
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 Color: =RGBA(31, 41, 55, 1)
                                                 Font: =Font.'Segoe UI'
@@ -296,7 +296,7 @@ Screens:
                                                 PaddingTop: =0
                                                 Size: =28
                                                 Text: |-
-                                                  =With({ids: If(IsBlank(ddDashAreaFt.Selected) Or ddDashAreaFt.Selected.AreaId = GUID("00000000-0000-0000-0000-000000000000"), nfMyAreaIds, Table({Value: ddDashAreaFt.Selected.AreaId}))}, Text(CountRows(Filter(nfLowStock, dis_area.dis_area in ids))))
+                                                  =If(App.ActiveScreen = scr_dashboard, With({ids: If(IsBlank(ddDashAreaFt.Selected) Or ddDashAreaFt.Selected.AreaId = GUID("00000000-0000-0000-0000-000000000000"), nfMyAreaIds, Table({Value: ddDashAreaFt.Selected.AreaId}))}, Text(CountRows(Filter(nfLowStock, dis_area.dis_area in ids)))))
                                                 Wrap: =false
                                           - txtDashKpiLowCap:
                                               Control: ModernText
@@ -393,7 +393,7 @@ Screens:
                                               Control: ModernText
                                               Properties:
                                                 AccessibleLabel: |-
-                                                  ="Today's transactions " & Text(With({ids: If(IsBlank(ddDashAreaFt.Selected) Or ddDashAreaFt.Selected.AreaId = GUID("00000000-0000-0000-0000-000000000000"), nfMyAreaIds, Table({Value: ddDashAreaFt.Selected.AreaId}))}, CountRows(Filter(dis_trx_headers, 'Created On' >= Today(), 'Created On' < DateAdd(Today(), 1, TimeUnit.Days), area_form.dis_area in ids Or area_to.dis_area in ids))))
+                                                  ="Today's transactions " & Text(If(App.ActiveScreen = scr_dashboard, With({ids: If(IsBlank(ddDashAreaFt.Selected) Or ddDashAreaFt.Selected.AreaId = GUID("00000000-0000-0000-0000-000000000000"), nfMyAreaIds, Table({Value: ddDashAreaFt.Selected.AreaId}))}, CountRows(Filter(dis_trx_headers, 'Created On' >= Today(), 'Created On' < DateAdd(Today(), 1, TimeUnit.Days), area_form.dis_area in ids Or area_to.dis_area in ids)))))
                                                 AlignInContainer: =AlignInContainer.Stretch
                                                 Color: =RGBA(31, 41, 55, 1)
                                                 Font: =Font.'Segoe UI'
@@ -407,7 +407,7 @@ Screens:
                                                 PaddingTop: =0
                                                 Size: =28
                                                 Text: |-
-                                                  =With({ids: If(IsBlank(ddDashAreaFt.Selected) Or ddDashAreaFt.Selected.AreaId = GUID("00000000-0000-0000-0000-000000000000"), nfMyAreaIds, Table({Value: ddDashAreaFt.Selected.AreaId}))}, Text(CountRows(Filter(dis_trx_headers, 'Created On' >= Today(), 'Created On' < DateAdd(Today(), 1, TimeUnit.Days), area_form.dis_area in ids Or area_to.dis_area in ids))))
+                                                  =If(App.ActiveScreen = scr_dashboard, With({ids: If(IsBlank(ddDashAreaFt.Selected) Or ddDashAreaFt.Selected.AreaId = GUID("00000000-0000-0000-0000-000000000000"), nfMyAreaIds, Table({Value: ddDashAreaFt.Selected.AreaId}))}, Text(CountRows(Filter(dis_trx_headers, 'Created On' >= Today(), 'Created On' < DateAdd(Today(), 1, TimeUnit.Days), area_form.dis_area in ids Or area_to.dis_area in ids)))))
                                                 Wrap: =false
                                           - txtDashKpiTodayCap:
                                               Control: ModernText
@@ -670,36 +670,49 @@ Screens:
                                                 Items: |-
                                                   =// Jumlah BARIS BARANG (detail) Consume per Requirement di bulan & area terpilih (Trx = jumlah transaksi);
                                                   // tanpa Requirement = Unspecified
-                                                  With(
-                                                      {
-                                                          m0: DateTimeValue(Text(Coalesce(ddDashMonth.Selected.Start, Date(Year(Today()), Month(Today()), 1)), "yyyy-mm-dd")),
-                                                          ids: If(IsBlank(ddDashAreaFt.Selected) Or ddDashAreaFt.Selected.AreaId = GUID("00000000-0000-0000-0000-000000000000"), nfMyAreaIds, Table({Value: ddDashAreaFt.Selected.AreaId})),
-                                                          m1: DateTimeValue(Text(DateAdd(Coalesce(ddDashMonth.Selected.Start, Date(Year(Today()), Month(Today()), 1)), 1, TimeUnit.Months), "yyyy-mm-dd"))
-                                                      },
+                                                  // hanya dihitung saat Dashboard terbuka (dulu ikut dihitung ulang tiap simpan di screen lain)
+                                                  If(
+                                                      App.ActiveScreen = scr_dashboard,
                                                       With(
                                                           {
-                                                              base: Filter(
-                                                                  dis_trx_headers,
-                                                                  type = 'type (dis_trx_headers)'.Consume,
-                                                                  'Created On' >= m0,
-                                                                  'Created On' < m1,
-                                                                  area_form.dis_area in ids
-                                                              ),
-                                                              // detail dibuat sejak awal bulan (terdelegasi), dicocokkan ke header di app
-                                                              ln: ForAll(Filter(dis_trx_details, 'Created On' >= m0), {H: ThisRecord.header_id.dis_trx_header})
+                                                              m0: DateTimeValue(Text(Coalesce(ddDashMonth.Selected.Start, Date(Year(Today()), Month(Today()), 1)), "yyyy-mm-dd")),
+                                                              ids: If(IsBlank(ddDashAreaFt.Selected) Or ddDashAreaFt.Selected.AreaId = GUID("00000000-0000-0000-0000-000000000000"), nfMyAreaIds, Table({Value: ddDashAreaFt.Selected.AreaId})),
+                                                              m1: DateTimeValue(Text(DateAdd(Coalesce(ddDashMonth.Selected.Start, Date(Year(Today()), Month(Today()), 1)), 1, TimeUnit.Months), "yyyy-mm-dd"))
                                                           },
                                                           With(
                                                               {
-                                                                  rows: Table(
-                                                                      {Name: "Workshop/TLM", Hex: "#00126B", Swatch: RGBA(0, 18, 107, 1), Trx: CountRows(Filter(base, requirement = 'requirement (dis_trx_headers)'.'Workshop/TLM')), Cnt: CountRows(Filter(ln, H in ForAll(Filter(base, requirement = 'requirement (dis_trx_headers)'.'Workshop/TLM'), ThisRecord.dis_trx_header)))},
-                                                                      {Name: "Material Request", Hex: "#2E9BD6", Swatch: RGBA(46, 155, 214, 1), Trx: CountRows(Filter(base, requirement = 'requirement (dis_trx_headers)'.'Material Request')), Cnt: CountRows(Filter(ln, H in ForAll(Filter(base, requirement = 'requirement (dis_trx_headers)'.'Material Request'), ThisRecord.dis_trx_header)))},
-                                                                      {Name: "Unit", Hex: "#E8A33D", Swatch: RGBA(232, 163, 61, 1), Trx: CountRows(Filter(base, requirement = 'requirement (dis_trx_headers)'.Unit)), Cnt: CountRows(Filter(ln, H in ForAll(Filter(base, requirement = 'requirement (dis_trx_headers)'.Unit), ThisRecord.dis_trx_header)))},
-                                                                      {Name: "Unspecified", Hex: "#A0A8B5", Swatch: RGBA(160, 168, 181, 1), Trx: CountRows(Filter(base, IsBlank(requirement))), Cnt: CountRows(Filter(ln, H in ForAll(Filter(base, IsBlank(requirement)), ThisRecord.dis_trx_header)))}
-                                                                  )
+                                                                  base: Filter(
+                                                                      dis_trx_headers,
+                                                                      type = 'type (dis_trx_headers)'.Consume,
+                                                                      'Created On' >= m0,
+                                                                      'Created On' < m1,
+                                                                      area_form.dis_area in ids
+                                                                  ),
+                                                                  // detail dibuat sejak awal bulan (terdelegasi), dicocokkan ke header di app
+                                                                  ln: ForAll(Filter(dis_trx_details, 'Created On' >= m0), {H: ThisRecord.header_id.dis_trx_header})
                                                               },
+                                                              // id header per Requirement dihitung sekali, bukan per baris detail
                                                               With(
-                                                                  {tot: Sum(rows, Cnt)},
-                                                                  AddColumns(rows, Pct, If(tot = 0, 0, Cnt / tot))
+                                                                  {
+                                                                      iW: ForAll(Filter(base, requirement = 'requirement (dis_trx_headers)'.'Workshop/TLM'), ThisRecord.dis_trx_header),
+                                                                      iM: ForAll(Filter(base, requirement = 'requirement (dis_trx_headers)'.'Material Request'), ThisRecord.dis_trx_header),
+                                                                      iU: ForAll(Filter(base, requirement = 'requirement (dis_trx_headers)'.Unit), ThisRecord.dis_trx_header),
+                                                                      iN: ForAll(Filter(base, IsBlank(requirement)), ThisRecord.dis_trx_header)
+                                                                  },
+                                                                  With(
+                                                                      {
+                                                                          rows: Table(
+                                                                              {Name: "Workshop/TLM", Hex: "#00126B", Swatch: RGBA(0, 18, 107, 1), Trx: CountRows(Filter(base, requirement = 'requirement (dis_trx_headers)'.'Workshop/TLM')), Cnt: CountRows(Filter(ln, H in iW))},
+                                                                              {Name: "Material Request", Hex: "#2E9BD6", Swatch: RGBA(46, 155, 214, 1), Trx: CountRows(Filter(base, requirement = 'requirement (dis_trx_headers)'.'Material Request')), Cnt: CountRows(Filter(ln, H in iM))},
+                                                                              {Name: "Unit", Hex: "#E8A33D", Swatch: RGBA(232, 163, 61, 1), Trx: CountRows(Filter(base, requirement = 'requirement (dis_trx_headers)'.Unit)), Cnt: CountRows(Filter(ln, H in iU))},
+                                                                              {Name: "Unspecified", Hex: "#A0A8B5", Swatch: RGBA(160, 168, 181, 1), Trx: CountRows(Filter(base, IsBlank(requirement))), Cnt: CountRows(Filter(ln, H in iN))}
+                                                                          )
+                                                                      },
+                                                                      With(
+                                                                          {tot: Sum(rows, Cnt)},
+                                                                          AddColumns(rows, Pct, If(tot = 0, 0, Cnt / tot))
+                                                                      )
+                                                                  )
                                                               )
                                                           )
                                                       )
@@ -828,7 +841,7 @@ Screens:
                                           FillPortions: =0
                                           Height: =288
                                           Items: |-
-                                            =With({ids: If(IsBlank(ddDashAreaFt.Selected) Or ddDashAreaFt.Selected.AreaId = GUID("00000000-0000-0000-0000-000000000000"), nfMyAreaIds, Table({Value: ddDashAreaFt.Selected.AreaId}))}, FirstN(Sort(Filter(nfLowStock, dis_area.dis_area in ids), qty, SortOrder.Ascending), 10))
+                                            =If(App.ActiveScreen = scr_dashboard, With({ids: If(IsBlank(ddDashAreaFt.Selected) Or ddDashAreaFt.Selected.AreaId = GUID("00000000-0000-0000-0000-000000000000"), nfMyAreaIds, Table({Value: ddDashAreaFt.Selected.AreaId}))}, FirstN(Sort(Filter(nfLowStock, dis_area.dis_area in ids), qty, SortOrder.Ascending), 10)))
                                           LayoutMinHeight: =0
                                           LayoutMinWidth: =0
                                           Selectable: =false
@@ -837,7 +850,7 @@ Screens:
                                           TemplatePadding: =1
                                           TemplateSize: =56
                                           Visible: |-
-                                            =With({ids: If(IsBlank(ddDashAreaFt.Selected) Or ddDashAreaFt.Selected.AreaId = GUID("00000000-0000-0000-0000-000000000000"), nfMyAreaIds, Table({Value: ddDashAreaFt.Selected.AreaId}))}, !IsEmpty(Filter(nfLowStock, dis_area.dis_area in ids)))
+                                            =App.ActiveScreen = scr_dashboard And With({ids: If(IsBlank(ddDashAreaFt.Selected) Or ddDashAreaFt.Selected.AreaId = GUID("00000000-0000-0000-0000-000000000000"), nfMyAreaIds, Table({Value: ddDashAreaFt.Selected.AreaId}))}, !IsEmpty(Filter(nfLowStock, dis_area.dis_area in ids)))
                                         Children:
                                           - conDashLowRow:
                                               Control: GroupContainer
@@ -905,7 +918,7 @@ Screens:
                                           Size: =13
                                           Text: ="All stock in this area is above minimum."
                                           Visible: |-
-                                            =With({ids: If(IsBlank(ddDashAreaFt.Selected) Or ddDashAreaFt.Selected.AreaId = GUID("00000000-0000-0000-0000-000000000000"), nfMyAreaIds, Table({Value: ddDashAreaFt.Selected.AreaId}))}, IsEmpty(Filter(nfLowStock, dis_area.dis_area in ids)))
+                                            =App.ActiveScreen = scr_dashboard And With({ids: If(IsBlank(ddDashAreaFt.Selected) Or ddDashAreaFt.Selected.AreaId = GUID("00000000-0000-0000-0000-000000000000"), nfMyAreaIds, Table({Value: ddDashAreaFt.Selected.AreaId}))}, IsEmpty(Filter(nfLowStock, dis_area.dis_area in ids)))
                                           Wrap: =false
                   - conDashAreaFoot:
                       Control: GroupContainer

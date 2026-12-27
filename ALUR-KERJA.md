@@ -406,3 +406,16 @@ Format: `- [tanggal] file yang diubah | ringkasan | status: belum compile / comp
   If(IsBlank(AddPicture1_ItmF.Media), ThisItem.Image.Full, AddPicture1_ItmF.Media). | status: compile OK (0 error, 28 warning
   lama); dites di Preview: edit item berfoto (foto 800x600 tetap identik), Add Item dan Edit Item tanpa foto. Unggah foto baru
   belum dites. Save + Publish 25 Des 17:00 (versi 43).
+- [2026-12-27] app/scr_dashboard.pa.yaml, app/scr_consume.pa.yaml, app/scr_frm_receive.pa.yaml | Simpan Consume / Receive lambat
+  (laporan Eta). Penyebab: (1) grafik Dashboard galDashReq dihitung ulang tiap header / detail tersimpan, juga saat user di
+  screen lain; daftar id header dihitung ulang untuk setiap baris detail bulan itu (Desember: +-20 detik, browser membeku).
+  (2) Consume dan Receive menyimpan per item, dan tiap stok yang tersimpan memuat ulang stok semua baris di layar.
+  Perbaikan: rumus data Dashboard hanya jalan bila App.ActiveScreen = scr_dashboard dan id header per Requirement dihitung
+  sekali; Consume (btnConsRvConfirm) dan Receive (btnRcvP2Submit) membaca data sekali (Concurrent) lalu Patch semua detail dan
+  semua stok sekaligus; urutan header -> detail -> stok, berhenti dengan pesan error bila satu langkah gagal (stok tidak diubah
+  bila detail gagal); tombol Receive menampilkan "Saving..." dan terkunci (locRcvBusy). Collection baru: colConsNow, colConsItm,
+  colConsAr, colConsLast, colConsHdr, colRcvNow, colRcvLast, colRcvLine. Belum diubah: Edit Receive, Transfer, mobile
+  (masih simpan per item). | status: compile OK (0 error, 28 warning delegasi lama); dites di Preview dengan data ZZ TEST:
+  Consume 1 / 3 item dan 2 area, Receive stok baru / stok lama / campuran + rak. Consume 3 item: 34 detik di versi 43, stok
+  tersimpan +-8,5 detik di Preview; grafik Desember 20 -> 2,5 detik. BELUM Publish; pesan error belum dites (tidak ada
+  simpan yang gagal).
