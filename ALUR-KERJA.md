@@ -417,5 +417,6 @@ Format: `- [tanggal] file yang diubah | ringkasan | status: belum compile / comp
   colConsAr, colConsLast, colConsHdr, colRcvNow, colRcvLast, colRcvLine. Belum diubah: Edit Receive, Transfer, mobile
   (masih simpan per item). | status: compile OK (0 error, 28 warning delegasi lama); dites di Preview dengan data ZZ TEST:
   Consume 1 / 3 item dan 2 area, Receive stok baru / stok lama / campuran + rak. Consume 3 item: 34 detik di versi 43, stok
-  tersimpan +-8,5 detik di Preview; grafik Desember 20 -> 2,5 detik. BELUM Publish; pesan error belum dites (tidak ada
+  tersimpan +-8,5 detik di Preview; grafik Desember 20 -> 2,5 detik. Publish 27 Des 14:14.
+  Diukur di app live: Consume 1 item +-9,5 detik -> +-2,3 detik. Data ZZ TEST sudah dihapus. Pesan error belum dites (tidak ada
   simpan yang gagal).
