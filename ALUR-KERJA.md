@@ -425,5 +425,8 @@ Format: `- [tanggal] file yang diubah | ringkasan | status: belum compile / comp
   satu Patch; urutan header -> detail -> stok, berhenti dengan pesan error bila satu langkah gagal. 6 angka dan daftar di
   Dashboard hanya dihitung bila App.ActiveScreen = scr_m_dashboard. Studio mobile ternyata masih memakai item: r.itemRec
   (error "missing column Merk", perbaikan 22 Des belum pernah masuk Studio); rumus baru memakai record dari dis_item_v2S.
-  | status: compile OK (0 error, 2 warning delegasi lama), sync balik sama dengan repo, sudah Save di Studio. Di Preview baru
-  dicek tampilan (Consume, popup konfirmasi, Dashboard). BELUM dites simpan dan BELUM Publish.
+  | status: compile OK (0 error, 2 warning delegasi lama), sync balik sama dengan repo, sudah Save di Studio. Dites
+  di Preview dengan data ZZ TEST: Receive stok baru / campuran + rak, Consume 1 item dan 3 item dari 2 area. Publish 27 Des
+  14:48. Di app live: Consume 1 item tersimpan +-2,4 detik, Consume 2 item dan Receive 2 item juga benar. Versi lama
+  ternyata masih bisa menyimpan detail (error Merk tidak muncul). Data ZZ TEST sudah dihapus. Pesan error belum dites.
+  Setelah Publish, tombol Refresh di banner kuning kadang masih membuka versi lama: tutup lalu buka lagi app-nya.
